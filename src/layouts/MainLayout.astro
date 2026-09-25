@@ -1,0 +1,62 @@
+---
+import { siteConfig } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__content">
+        <a class="brand" href="/" aria-label="AprovaBase — página inicial">
+          Aprova<span>Base</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/">Início</a>
+          <a href="/concursos/">Concursos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__content">
+        <div>
+          <strong>{siteConfig.name}</strong>
+          <p>Materiais digitais para concursos públicos.</p>
+        </div>
+        <div>
+          {siteConfig.contactEmail ? (
+            <p>
+              Atendimento:{" "}
+              <a href={`mailto:${siteConfig.contactEmail}`}>
+                {siteConfig.contactEmail}
+              </a>
+            </p>
+          ) : (
+            <p>O e-mail de atendimento será informado antes do lançamento.</p>
+          )}
+          <p>{siteConfig.responseTime}</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

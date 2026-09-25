@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo e T09 projetou os dados para a vitrine. T10–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine e T10 criou o layout compartilhado. T11–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T10 conforme features/lancamento/tasks.md: criar layout, identidade visual inicial e contato institucional. Contas/dados reais são necessários para T16–T19, sem bloquear T10–T15.
+Executar T11 conforme features/lancamento/tasks.md: criar a página inicial e verificar a jornada de entrada. Contas/dados reais são necessários para T16–T19, sem bloquear T11–T15.
 
 ## Execução
 
@@ -91,3 +91,5 @@ Executar T10 conforme features/lancamento/tasks.md: criar layout, identidade vis
 - T09 concluída: projeção separa ofertas disponíveis da lista de páginas próprias, exibe somente concursos com venda ativa, filtra por concurso/cargo e resolve materiais de pacote sem depender da disponibilidade da oferta avulsa.
 - Test-first T09: RED falhou pela ausência de `src/lib/catalog/project.ts`; GREEN passou com 4/4 cenários novos. A primeira checagem pediu somente formatação dos arquivos novos.
 - Gate T09: `npm run verify:quick` — Astro check em 20 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários aprovados; formatação aprovada.
+- T10 concluída: layout sem dependências visuais externas, marca tipográfica, navegação, rodapé, foco visível e CSS responsivo. O contato vem de `PUBLIC_CONTACT_EMAIL`; sem valor real, a interface informa que será configurado antes do lançamento, e `requireConfiguredContact` permite impedir publicação sem esse dado.
+- Gate T10: `npm run verify:build` — Astro check em 22 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários e 19/19 de integração aprovados; 1 página estática gerada. Inspeção visual completa acompanha as rotas T11–T15.

@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T09 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T10 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -185,7 +185,7 @@ T19 <- T18
 
 ### T10: Criar o layout e o contato institucional
 
-- Status: pendente.
+- Status: concluída — layout compartilhado, identidade tipográfica, navegação, rodapé e configuração de contato compilam; gate de build passou. O e-mail real continua como dado de lançamento em T18 e não foi inventado.
 - Entrega: Criar um layout compartilhado com marca, navegação, rodapé e contato configurável.
 - Onde: src/layouts/MainLayout.astro, src/styles/global.css e src/config/site.ts.
 - Depende de: T01.
