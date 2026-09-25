@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T03 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T04 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -95,7 +95,7 @@ T19 <- T18
 
 ### T04: Configurar cadastros de concurso, cargo e material no Studio
 
-- Status: pendente.
+- Status: concluída — schemas e configuração local compilam; gate `npm run verify:build` passou com 0 erros/avisos e 12/12 testes existentes; inspeção autenticada do Studio permanece corretamente em T16.
 - Entrega: Configurar o Studio e os schemas relacionados de conteúdo, com campos em português e amostras PDF.
 - Onde: sanity.config.ts, sanity.cli.ts e studio/schema/base.ts.
 - Depende de: T03.

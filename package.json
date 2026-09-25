@@ -14,13 +14,19 @@
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
     "test:unit": "vitest run tests/unit",
+    "studio:dev": "sanity dev",
+    "studio:build": "sanity build",
     "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build",
     "verify:quick": "npm run check && npm run test:unit",
     "verify:full": "npm run verify:quick",
     "verify:build": "npm run verify:full && npm run build"
   },
   "dependencies": {
-    "astro": "7.3.5"
+    "astro": "7.3.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sanity": "6.16.0",
+    "styled-components": "6.1.19"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",

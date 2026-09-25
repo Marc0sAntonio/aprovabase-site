@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo e T03 implementou as regras de integridade. T04–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade e T04 configurou os cadastros-base do Studio. T05–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T04 conforme features/lancamento/tasks.md: configurar os cadastros de concurso, cargo e material no Studio. Contas/dados reais são necessários para T16–T19, sem bloquear T04–T15.
+Executar T05 conforme features/lancamento/tasks.md: configurar ofertas individuais e pacotes no Studio. Contas/dados reais são necessários para T16–T19, sem bloquear T05–T15.
 
 ## Execução
 
@@ -74,3 +74,5 @@ Executar T04 conforme features/lancamento/tasks.md: configurar os cadastros de c
 - T03 concluída: Vitest 5 configurado e validação pura adicionada para referências, concurso/cargo, PDFs públicos, preços, links Hotmart, compatibilidade de materiais, duplicidades e composição/endereço congelados.
 - Test-first T03: RED falhou porque `shared/catalog/validate.ts` ainda não existia; GREEN passou com 12/12 testes unitários. O arquivamento da oferta individual não invalida o pacote.
 - Gate T03: `npm run check`, `npm run test:unit` e `npm run build` — Astro check em 6 arquivos com 0 erros, 0 avisos e 0 hints; 12 testes aprovados; 1 página estática gerada.
+- T04 concluída: Sanity Studio 6.16.0 configurado localmente com schemas em português para Concurso, Cargo e Material, referências fortes, validação de cargos do mesmo concurso e amostra pública restrita a PDF HTTPS. O schema não oferece campo para o PDF vendido.
+- Gate T04: `npm run verify:build` — Astro check em 9 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes existentes aprovados; 1 página estática gerada. O fluxo autenticado e a inspeção visual do Studio continuam reservados para T16, quando houver projeto/conta reais.

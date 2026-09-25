@@ -1,4 +1,10 @@
-import type { Cargo, Concurso, Material, Oferta } from "./types";
+import type {
+  AmostraPublica,
+  Cargo,
+  Concurso,
+  Material,
+  Oferta,
+} from "./types";
 
 export interface Catalogo {
   concursos: Concurso[];
@@ -28,8 +34,8 @@ function isHotmartUrl(value: string): boolean {
   );
 }
 
-function isPublicPdf(material: Material): boolean {
-  const { nomeArquivo, url: value } = material.amostraPublica;
+export function isPublicPdfSample(amostra: AmostraPublica): boolean {
+  const { nomeArquivo, url: value } = amostra;
   const url = isHttpsUrl(value);
 
   return Boolean(
@@ -37,6 +43,33 @@ function isPublicPdf(material: Material): boolean {
     nomeArquivo.toLowerCase().endsWith(".pdf") &&
     url.pathname.toLowerCase().endsWith(".pdf"),
   );
+}
+
+export interface CargoRelacionado {
+  id: string;
+  concursoId: string;
+}
+
+export function validateMaterialCargoRelations(
+  concursoId: string,
+  cargoIds: string[],
+  cargos: CargoRelacionado[],
+): string[] {
+  const cargosById = new Map(cargos.map((cargo) => [cargo.id, cargo]));
+
+  return cargoIds.flatMap((cargoId, cargoIndex) => {
+    const cargo = cargosById.get(cargoId);
+
+    if (!cargo) {
+      return [`cargoIds[${cargoIndex}]: cargo não encontrado`];
+    }
+
+    if (cargo.concursoId !== concursoId) {
+      return [`cargoIds[${cargoIndex}]: cargo pertence a outro concurso`];
+    }
+
+    return [];
+  });
 }
 
 function sameSequence(current: string[], initial: string[]): boolean {
@@ -63,18 +96,15 @@ export function validateCatalog(catalogo: Catalogo): string[] {
       errors.push(`${path}.cargoIds: contém cargos duplicados`);
     }
 
-    material.cargoIds.forEach((cargoId, cargoIndex) => {
-      const cargo = cargos.get(cargoId);
-      if (!cargo) {
-        errors.push(`${path}.cargoIds[${cargoIndex}]: cargo não encontrado`);
-      } else if (cargo.concursoId !== material.concursoId) {
-        errors.push(
-          `${path}.cargoIds[${cargoIndex}]: cargo pertence a outro concurso`,
-        );
-      }
-    });
+    errors.push(
+      ...validateMaterialCargoRelations(
+        material.concursoId,
+        material.cargoIds,
+        catalogo.cargos,
+      ).map((error) => `${path}.${error}`),
+    );
 
-    if (!isPublicPdf(material)) {
+    if (!isPublicPdfSample(material.amostraPublica)) {
       errors.push(`${path}.amostraPublica: deve ser um PDF público por HTTPS`);
     }
   });
