@@ -1,7 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 
-import { publishOfferAction } from "./studio/actions/publish";
+import { resolveOfferDocumentActions } from "./studio/actions/availability";
 import { schemaTypes } from "./studio/schema/base";
 
 const environment = (
@@ -30,9 +30,7 @@ export default defineConfig({
   document: {
     actions: (previousActions, context) =>
       context.schemaType === "oferta"
-        ? previousActions.map((action) =>
-            action.action === "publish" ? publishOfferAction : action,
-          )
+        ? resolveOfferDocumentActions(previousActions)
         : previousActions,
   },
 });

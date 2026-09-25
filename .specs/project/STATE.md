@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes e T06 protegeu a primeira publicação. T07–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação e T07 implementou o ciclo de disponibilidade. T08–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T07 conforme features/lancamento/tasks.md: implementar arquivamento, republicação e duplicação independente de ofertas. Contas/dados reais são necessários para T16–T19, sem bloquear T07–T15.
+Executar T08 conforme features/lancamento/tasks.md: ler e validar o catálogo publicado durante o build. Contas/dados reais são necessários para T16–T19, sem bloquear T08–T15.
 
 ## Execução
 
@@ -82,3 +82,6 @@ Executar T07 conforme features/lancamento/tasks.md: implementar arquivamento, re
 - T06 concluída: ação documental valida e publica em transação única; na primeira publicação grava timestamp, endereço e material/composição inicial. Republicações preservam esses metadados, aceitando alterações comerciais e recusando mudanças de endereço ou composição.
 - Test-first T06: RED falhou pela ausência de `studio/actions/publish.ts`; GREEN passou com 5/5 cenários novos. Falhas de validação e commit não anunciam conclusão.
 - Gate T06: `npm run verify:full` — Astro check em 14 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes unitários e 10/10 de integração aprovados; formatação aprovada.
+- T07 concluída: arquivamento altera somente a disponibilidade da oferta; republicação reutiliza a validação protegida; duplicação cria novo rascunho sem identidade, endereço ou metadados congelados. Ações de apagar/despublicar ofertas foram removidas do Studio.
+- Test-first T07: RED falhou pela ausência de `studio/actions/availability.ts`; GREEN passou com 4/4 cenários novos.
+- Gate T07: `npm run verify:full` — Astro check sem erros, avisos ou hints; 12/12 testes unitários e 14/14 de integração aprovados; formatação aprovada.
