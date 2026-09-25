@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto e T02 definiu os modelos do catálogo. T03–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo e T03 implementou as regras de integridade. T04–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T03 conforme features/lancamento/tasks.md: validar integridade e compatibilidade do catálogo. Contas/dados reais são necessários para T16–T19, sem bloquear T03–T15.
+Executar T04 conforme features/lancamento/tasks.md: configurar os cadastros de concurso, cargo e material no Studio. Contas/dados reais são necessários para T16–T19, sem bloquear T04–T15.
 
 ## Execução
 
@@ -71,3 +71,6 @@ Executar T03 conforme features/lancamento/tasks.md: validar integridade e compat
 - Telemetria Astro desativada de modo portátil nos comandos. Nenhuma medição do produto, Sanity ou hospedagem adicionada.
 - T02 concluída: modelos de Concurso, Cargo e Material separados da união discriminada de ofertas individual/pacote; disponibilidade publicada/arquivada e composição/endereço iniciais persistidos nos tipos, sem estado de rascunho no domínio publicado.
 - Gate T02: `npm run verify:build` — Astro check em 4 arquivos com 0 erros, 0 avisos e 0 hints; formatação aprovada; 1 página estática gerada; 0 testes antes/depois conforme planejado.
+- T03 concluída: Vitest 5 configurado e validação pura adicionada para referências, concurso/cargo, PDFs públicos, preços, links Hotmart, compatibilidade de materiais, duplicidades e composição/endereço congelados.
+- Test-first T03: RED falhou porque `shared/catalog/validate.ts` ainda não existia; GREEN passou com 12/12 testes unitários. O arquivamento da oferta individual não invalida o pacote.
+- Gate T03: `npm run check`, `npm run test:unit` e `npm run build` — Astro check em 6 arquivos com 0 erros, 0 avisos e 0 hints; 12 testes aprovados; 1 página estática gerada.

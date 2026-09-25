@@ -13,8 +13,9 @@
     "check:types": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
+    "test:unit": "vitest run tests/unit",
     "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "verify:quick": "npm run check",
+    "verify:quick": "npm run check && npm run test:unit",
     "verify:full": "npm run verify:quick",
     "verify:build": "npm run verify:full && npm run build"
   },
@@ -26,6 +27,7 @@
     "cross-env": "10.1.0",
     "prettier": "3.9.9",
     "prettier-plugin-astro": "1.0.1",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.0.2"
   }
 }

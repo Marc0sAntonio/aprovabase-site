@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: planejado; nenhuma tarefa executada. A instrução de continuar foi interpretada como avanço para Tasks com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados antes de Execute.
+Status: em execução; T01–T03 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -80,7 +80,7 @@ T19 <- T18
 
 ### T03: Validar integridade e compatibilidade do catálogo
 
-- Status: pendente.
+- Status: concluída — RED confirmou ausência do validador; GREEN passou com 12/12 testes, 0 erros/avisos no check e build estático concluído; commit próprio incluído nesta entrega.
 - Entrega: Implementar validação pura reutilizável de referências, concurso/cargo, ofertas completas e composição preservada.
 - Onde: shared/catalog/validate.ts e tests/unit/catalog-validation.test.ts.
 - Depende de: T02.
