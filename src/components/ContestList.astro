@@ -10,7 +10,7 @@ const { contests } = Astro.props;
 
 {contests.length > 0 ? (
   <ul class="contest-grid">
-    {contests.map(({ contest, roles, offers }) => (
+    {contests.map(({ contest, offeredRoles, offers }) => (
       <li class="contest-card card">
         <div>
           <p class="eyebrow">Concurso</p>
@@ -22,7 +22,7 @@ const { contests } = Astro.props;
         </div>
         <p class="roles">
           <strong>Cargos atendidos:</strong>{" "}
-          {roles.map(({ nome }) => nome).join(", ")}
+          {offeredRoles.map(({ nome }) => nome).join(", ")}
         </p>
         <a class="button" href={`/concursos/${contest.slug}/`}>
           Ver ofertas de {contest.nome}

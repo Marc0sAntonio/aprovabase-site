@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T12 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T13 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -230,7 +230,7 @@ T19 <- T18
 
 ### T13: Criar a página do concurso e seleção de cargo
 
-- Status: pendente.
+- Status: concluída — RED confirmou a rota e o filtro ausentes; GREEN e gate completo passaram com 4/4 cenários novos e 8/8 E2E totais.
 - Entrega: Exibir ofertas do concurso em cards e filtrar por cargo com estado compartilhável na URL.
 - Onde: src/pages/concursos/[slug].astro, src/components/OfferCard.astro, src/scripts/role-filter.ts e tests/e2e/contest-offers.spec.ts.
 - Depende de: T12.

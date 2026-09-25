@@ -1,0 +1,90 @@
+---
+import type { ProjectedOffer } from "../lib/catalog/project";
+
+interface Props {
+  item: ProjectedOffer;
+}
+
+const { item } = Astro.props;
+const { offer } = item;
+const price = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+}).format(offer.precoCentavos / 100);
+---
+
+<article
+  class="offer-card card"
+  data-offer-card
+  data-role-ids={offer.cargoIds.join(",")}
+>
+  <div>
+    <p class="offer-type">
+      {offer.tipo === "pacote" ? "Pacote" : "Material individual"}
+    </p>
+    <h2>{offer.titulo}</h2>
+    <p class="summary">{offer.resumo}</p>
+  </div>
+  <div class="offer-card__footer">
+    <p class="price">
+      <span>A partir de</span> {price}
+    </p>
+    <a class="button" href={`/ofertas/${offer.slug}/`}>
+      Ver {offer.titulo}
+    </a>
+  </div>
+</article>
+
+<style>
+  .offer-card {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .offer-type {
+    margin-bottom: 0.75rem;
+    color: var(--color-accent-strong);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-bottom: 0.65rem;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+
+  .summary {
+    margin-bottom: 0;
+    color: var(--color-muted);
+  }
+
+  .offer-card__footer {
+    display: grid;
+    gap: 1rem;
+    align-self: end;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .price {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .price span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .button {
+    justify-self: start;
+  }
+</style>

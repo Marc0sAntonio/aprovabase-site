@@ -14,6 +14,7 @@ export interface ProjectedOffer {
 export interface ProjectedContest {
   contest: Concurso;
   roles: Cargo[];
+  offeredRoles: Cargo[];
   offers: ProjectedOffer[];
 }
 
@@ -61,10 +62,11 @@ export function projectCatalog(catalog: Catalogo): CatalogProjection {
       offers.flatMap(({ offer }) => offer.cargoIds),
     );
     const roles = catalog.cargos.filter(
-      (role) => role.concursoId === contest.id && offeredRoleIds.has(role.id),
+      (role) => role.concursoId === contest.id,
     );
+    const offeredRoles = roles.filter((role) => offeredRoleIds.has(role.id));
 
-    return [{ contest, roles, offers }];
+    return [{ contest, roles, offeredRoles, offers }];
   });
 
   return { contests, offerPages };

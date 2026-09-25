@@ -23,6 +23,12 @@ export const developmentCatalogFixture: Catalogo = {
       concursoId: "concurso-tribunal",
     },
     {
+      id: "cargo-auxiliar",
+      nome: "Auxiliar",
+      identificador: "auxiliar",
+      concursoId: "concurso-tribunal",
+    },
+    {
       id: "cargo-fiscal",
       nome: "Fiscal",
       identificador: "fiscal",
