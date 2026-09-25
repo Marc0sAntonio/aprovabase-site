@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado, T11 concluiu a página inicial, T12 publicou a listagem de concursos e T13 criou a página por concurso com filtro de cargo. T14–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado, T11 concluiu a página inicial, T12 publicou a listagem de concursos, T13 criou a página por concurso com filtro de cargo e T14 adicionou os detalhes de oferta. T15–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T14 conforme features/lancamento/tasks.md: criar páginas de ofertas disponíveis e arquivadas. Contas/dados reais são necessários para T16–T19, sem bloquear T14–T15.
+Executar T15 conforme features/lancamento/tasks.md: criar a página de endereço inexistente. Contas/dados reais são necessários para T16–T19, sem bloquear T15.
 
 ## Execução
 
@@ -102,3 +102,6 @@ Executar T14 conforme features/lancamento/tasks.md: criar páginas de ofertas di
 - T13 concluída: página estática por concurso mostra cards com tipo, resumo, preço e link; o seletor nativo filtra por cargo, restaura/atualiza `?cargo=` e informa quando não há oferta. A lista geral continua anunciando somente cargos efetivamente atendidos.
 - Test-first T13: RED teve 4/4 cenários falhando pela rota ausente; após a implementação, um teste revelou que o `display: grid` do card anulava o atributo `hidden`. A regra global foi corrigida e 8/8 E2E passaram.
 - Gate T13: `npm run verify:full` — Astro check em 35 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 8/8 E2E aprovados em Edge; build de teste gerou 4 páginas estáticas.
+- T14 concluída: páginas próprias exibem descrição, cargos, preço, conteúdo e amostras abertas; pacotes resolvem todos os materiais mesmo quando uma venda avulsa está arquivada. A variante arquivada preserva página/amostras, mostra “Oferta indisponível”, remove a compra e retorna ao concurso.
+- Test-first T14: RED teve 5/5 cenários falhando pelas rotas ausentes; após a implementação, dois localizadores textuais ambíguos foram tornados exatos sem reduzir cobertura.
+- Gate T14: `npm run verify:full` — Astro check em 37 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 13/13 E2E aprovados em Edge; build de teste gerou 8 páginas estáticas.

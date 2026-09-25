@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+
+test("mostra conteúdo, cargos e preço da oferta individual", async ({
+  page,
+}) => {
+  await page.goto("/ofertas/direito-administrativo/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Direito Administrativo" }),
+  ).toBeVisible();
+  await expect(page.getByText("Analista, Técnico")).toBeVisible();
+  await expect(page.getByText("R$ 29,90")).toBeVisible();
+  await expect(
+    page.getByText("Questões comentadas", { exact: true }),
+  ).toBeVisible();
+});
+
+test("expõe amostra sem cadastro e aponta a compra ao destino Hotmart", async ({
+  page,
+}) => {
+  await page.goto("/ofertas/direito-administrativo/");
+
+  await expect(
+    page.getByRole("link", {
+      name: "Ver amostra de Direito Administrativo em PDF",
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://cdn.sanity.io/files/aprovabase/test/direito-administrativo.pdf",
+  );
+  await expect(
+    page.getByRole("link", { name: "Comprar pela Hotmart" }),
+  ).toHaveAttribute("href", "https://pay.hotmart.com/teste-direito");
+});
+
+test("lista materiais e amostras do pacote mesmo com venda avulsa arquivada", async ({
+  page,
+}) => {
+  await page.goto("/ofertas/pacote-completo-analista/");
+
+  await expect(
+    page.getByRole("heading", { name: "Materiais incluídos" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Direito Administrativo" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Língua Portuguesa" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Ver amostra de Língua Portuguesa em PDF" }),
+  ).toBeVisible();
+});
+
+test("mantém a página arquivada sem botão de compra", async ({ page }) => {
+  await page.goto("/ofertas/lingua-portuguesa/");
+
+  await expect(page.getByText("Oferta indisponível")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Comprar pela Hotmart" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Consultar ofertas disponíveis" }),
+  ).toHaveAttribute("href", "/concursos/tribunal/");
+});
+
+test("mantém leitura, amostras e atendimento nas larguras planejadas", async ({
+  page,
+}) => {
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/ofertas/pacote-completo-analista/");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      ),
+    ).toBe(false);
+  }
+
+  await expect(
+    page
+      .getByRole("main")
+      .getByText("Respondemos em até cinco dias úteis.", { exact: true }),
+  ).toBeVisible();
+});

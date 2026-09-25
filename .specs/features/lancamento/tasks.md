@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T13 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T14 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -245,7 +245,7 @@ T19 <- T18
 
 ### T14: Criar páginas próprias de oferta e indisponibilidade
 
-- Status: pendente.
+- Status: concluída — RED confirmou as páginas ausentes; GREEN e gate completo passaram com 5/5 cenários novos e 13/13 E2E totais.
 - Entrega: Renderizar oferta individual/pacote, amostras, contato e link Hotmart, incluindo variante arquivada.
 - Onde: src/pages/ofertas/[slug].astro e tests/e2e/offer-details.spec.ts.
 - Depende de: T09, T10.
