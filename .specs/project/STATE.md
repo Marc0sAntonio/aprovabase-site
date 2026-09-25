@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado, T11 concluiu a página inicial, T12 publicou a listagem de concursos, T13 criou a página por concurso com filtro de cargo e T14 adicionou os detalhes de oferta. T15–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute local concluído em T01–T15: base, domínio, Studio, leitura/projeção, layout e todas as rotas públicas estão implementados. T16–T19 e PR dependem das contas, conteúdo e destinos reais; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T15 conforme features/lancamento/tasks.md: criar a página de endereço inexistente. Contas/dados reais são necessários para T16–T19, sem bloquear T15.
+Executar T16 conforme features/lancamento/tasks.md: configurar e validar o Studio em uma conta Sanity autorizada. Isso requer acesso autenticado e a decisão/criação do projeto real antes de T17–T19.
 
 ## Execução
 
@@ -105,3 +105,6 @@ Executar T15 conforme features/lancamento/tasks.md: criar a página de endereço
 - T14 concluída: páginas próprias exibem descrição, cargos, preço, conteúdo e amostras abertas; pacotes resolvem todos os materiais mesmo quando uma venda avulsa está arquivada. A variante arquivada preserva página/amostras, mostra “Oferta indisponível”, remove a compra e retorna ao concurso.
 - Test-first T14: RED teve 5/5 cenários falhando pelas rotas ausentes; após a implementação, dois localizadores textuais ambíguos foram tornados exatos sem reduzir cobertura.
 - Gate T14: `npm run verify:full` — Astro check em 37 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 13/13 E2E aprovados em Edge; build de teste gerou 8 páginas estáticas.
+- T15 concluída: página 404 explica o endereço inexistente e retorna ao catálogo; o servidor estático de teste serve `404.html` com status 404. O E2E também confirma que oferta arquivada permanece 200.
+- Test-first T15: RED falhou porque o servidor só devolvia texto simples; GREEN passou com 1/1 cenário novo.
+- Gate T15: `npm run verify:full` — Astro check em 39 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 14/14 E2E aprovados em Edge; build de teste gerou 9 páginas estáticas.

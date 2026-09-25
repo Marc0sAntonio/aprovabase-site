@@ -36,8 +36,11 @@ export default async function globalSetup() {
       });
       response.end(content);
     } catch {
-      response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
-      response.end("Not found");
+      const notFound = await readFile(resolve(root, "404.html")).catch(
+        () => null,
+      );
+      response.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+      response.end(notFound ?? "Not found");
     }
   });
 

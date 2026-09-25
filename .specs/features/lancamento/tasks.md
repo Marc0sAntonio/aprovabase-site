@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T14 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T15 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -260,7 +260,7 @@ T19 <- T18
 
 ### T15: Criar página de endereço inexistente
 
-- Status: pendente.
+- Status: concluída — RED confirmou a resposta sem interface; GREEN e gate completo passaram com 1/1 cenário novo e 14/14 E2E totais.
 - Entrega: Mostrar explicação e retorno ao catálogo para endereço inexistente.
 - Onde: src/pages/404.astro e tests/e2e/not-found.spec.ts.
 - Depende de: T10.

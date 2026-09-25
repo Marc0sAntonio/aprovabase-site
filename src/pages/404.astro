@@ -1,0 +1,50 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Página não encontrada"
+  description="O endereço informado não corresponde a uma página da AprovaBase."
+>
+  <div class="container not-found">
+    <p class="code" aria-hidden="true">
+      404
+    </p>
+    <p class="eyebrow">Endereço inexistente</p>
+    <h1>Página não encontrada</h1>
+    <p>
+      O endereço pode estar incorreto ou a página pode ter mudado. Consulte o
+      catálogo para encontrar as ofertas disponíveis.
+    </p>
+    <a class="button" href="/concursos/">
+      Voltar ao catálogo
+    </a>
+  </div>
+</MainLayout>
+
+<style>
+  .not-found {
+    max-width: 48rem;
+  }
+
+  .code {
+    margin-bottom: 0.5rem;
+    color: var(--color-accent-soft);
+    font-size: clamp(5rem, 22vw, 12rem);
+    font-weight: 900;
+    letter-spacing: -0.08em;
+    line-height: 0.8;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+  }
+
+  .not-found > p:not(.code, .eyebrow) {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+  }
+</style>
