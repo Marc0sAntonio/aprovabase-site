@@ -1,0 +1,65 @@
+# Estado do projeto
+
+## Situação atual
+
+Specify consolidado; desenho sem medição aceito para avanço a Tasks pela instrução de continuar. Plano de 19 tarefas criado com critérios, dependências e cobertura dos 17 requisitos. Só documentação foi criada. Execute e PR não foram iniciados; nenhum serviço foi provisionado.
+
+## Preferências e restrições
+
+- Rapidez para lançar, sem data fixa.
+- Custo inicial zero; domínio próprio dispensável.
+- Interface pública adequada a celular, tablet e computador.
+- Administração por uma pessoa, aceita em ferramenta separada e protegida.
+- Materiais e divulgação são trabalho do usuário; não aprofundar produção, campanhas ou contagem de compradores neste projeto.
+- Não implementar durante o interrogatório.
+- Método `/tlc-spec-driven` adaptativo, conforme instruções do usuário.
+
+## Decisões
+
+- Site como vitrine; pagamento e acesso aos PDFs na Hotmart.
+- Concursos com múltiplos cargos e ofertas. Cada oferta informa os cargos atendidos.
+- Materiais e pacotes vendidos separadamente por links próprios.
+- Pacote com composição explícita e sem inclusão automática de materiais futuros.
+- Todos os materiais do pacote precisam atender a cada cargo anunciado.
+- Mudança de composição exige nova oferta; texto e preço podem mudar na oferta existente.
+- Arquivamento remove a oferta do catálogo, preservando a página com aviso e sem compra.
+- Arquivar a venda individual não arquiva pacotes nem remove suas amostras ou descrições.
+- Cadastro manual nos dois sistemas; arquivar no site não encerra uma venda na Hotmart.
+- Amostras abertas, sem cadastro.
+- Marca AprovaBase como apresentação pública.
+- E-mail de atendimento com primeira resposta em até cinco dias úteis.
+- Sem promessa de correções ou atualizações futuras como benefício da oferta. Tratamento de problemas nos materiais permanece pendente.
+- Toda medição foi retirada do lançamento por instrução explícita do usuário: sem visitas, cliques, analytics, rastreamento ou controle de preferência associado à medição.
+
+## Pendências
+
+- Preferências de testes/ferramentas perguntadas antes das tarefas: recomendação de Vitest, Playwright, Git e documentação oficial, registrada em TESTING.md. Ajustar se o usuário informar outra preferência antes de Execute.
+- Confirmar na configuração futura as quotas reais das contas, disponibilidade de endereços e operação do webhook/build.
+- Disponibilizar a primeira oferta, amostras, preço, links e e-mail real de contato antes do lançamento.
+- Finalizar textos institucionais, paleta e tipografia.
+- Esclarecer tratamento de problemas com materiais vendidos e informações correspondentes de compra/atendimento antes de publicar textos que tratem disso.
+- Preparar repositório e fluxo de PR/revisão quando a implementação for iniciada.
+
+## Fonte do método
+
+Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referências discuss.md, specify.md, project-init.md, design.md, tasks.md, implement.md e coding-principles.md. Esse caminho é uma referência de método em outro diretório; não significa reutilização de seu código ou de sua arquitetura.
+
+## Decisões técnicas propostas em Design
+
+- Usar Pages Free com endereço pages.dev, apesar da recomendação geral da Cloudflare de Workers para novos projetos. A conferência final de workers.dev mostrou recomendação de domínio próprio em produção e foco em projetos pessoais/hobby; a restrição de não comprar domínio favorece Pages, que documenta Astro estático, endereço gratuito e webhook Sanity. A proposta inicial de Workers foi revisada antes de qualquer implementação. Sem SSR/Functions ou runtime próprio por visita.
+- Usar Sanity Free: painel separado, dataset público e somente conteúdo público/amostras. Nunca guardar PDFs vendidos ou credenciais. Leitura pública não implica escrita anônima.
+- Separar Material de Oferta: arquivar a oferta avulsa não apaga o conteúdo necessário ao pacote. Esse detalhamento concretiza a independência das vendas decidida pelo usuário.
+- Guardar composição inicial e endereço da oferta na primeira publicação; bloquear alterações de composição pelo fluxo Studio e validar novamente no build. Schema não protege contra administrador escrevendo diretamente na API.
+- Publicações e arquivamento aparecem no site somente após build válido. Esse detalhe estende a decisão de publicação, pois elimina consulta CMS por visitante e mantém a última versão em caso de falha; não promete atualização imediata.
+- Decisão substituída por instrução explícita do usuário: retirar a proposta de GA4 e o requisito MET-01. Isso elimina configuração de analytics, eventos, controle de preferência de medição e suas verificações, favorecendo rapidez. A intenção comercial continua acompanhada fora do site; os dados de vendas ficam na Hotmart. Não reutilizar o ID removido para outro requisito.
+- Vercel Hobby descartado por restrição oficial a uso não comercial.
+- Manter dependências/versões para verificação e lockfile durante Execute. Não presumir integrações prontas ou custos ilimitadamente gratuitos.
+- O escopo exige Tasks formal após revisão do Design: mais de três passos e dependências entre CMS, site, publicação e verificação.
+
+## Possibilidades futuras
+
+- Medição de visitas e cliques somente se houver necessidade concreta, fora do escopo inicial e sem compromisso de execução.
+
+## Próxima etapa
+
+Começar Execute por T01 conforme features/lancamento/tasks.md: preparar projeto e comandos de verificação. Declarar pressupostos, arquivos e critérios antes do código, verificar e registrar commits pequenos. Contas/dados reais são necessários para T16–T19, sem bloquear T01–T15. Esta entrega de Tasks não contém implementação.
