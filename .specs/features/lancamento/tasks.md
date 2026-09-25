@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T04 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T05 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -110,7 +110,7 @@ T19 <- T18
 
 ### T05: Configurar cadastro de ofertas individuais e pacotes
 
-- Status: pendente.
+- Status: concluída — RED confirmou a ausência do adaptador; GREEN e gate completo passaram com 5/5 cenários de integração e os 12/12 testes unitários anteriores.
 - Entrega: Criar formulário de Oferta e adaptar a validação ao contexto documental do Sanity.
 - Onde: studio/schema/offer.ts, studio/validation/offer.ts e tests/integration/studio-offer.test.ts.
 - Depende de: T04.

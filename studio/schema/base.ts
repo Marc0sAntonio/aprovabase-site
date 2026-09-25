@@ -4,6 +4,7 @@ import {
   isPublicPdfSample,
   validateMaterialCargoRelations,
 } from "../../shared/catalog/validate";
+import { offerType } from "./offer";
 
 interface SanityReference {
   _ref?: string;
@@ -210,4 +211,4 @@ const materialType = defineType({
   },
 });
 
-export const schemaTypes = [concursoType, cargoType, materialType];
+export const schemaTypes = [concursoType, cargoType, materialType, offerType];

@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade e T04 configurou os cadastros-base do Studio. T05–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio e T05 adicionou ofertas individuais e pacotes. T06–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T05 conforme features/lancamento/tasks.md: configurar ofertas individuais e pacotes no Studio. Contas/dados reais são necessários para T16–T19, sem bloquear T05–T15.
+Executar T06 conforme features/lancamento/tasks.md: preservar composição e endereço na publicação. Contas/dados reais são necessários para T16–T19, sem bloquear T06–T15.
 
 ## Execução
 
@@ -76,3 +76,6 @@ Executar T05 conforme features/lancamento/tasks.md: configurar ofertas individua
 - Gate T03: `npm run check`, `npm run test:unit` e `npm run build` — Astro check em 6 arquivos com 0 erros, 0 avisos e 0 hints; 12 testes aprovados; 1 página estática gerada.
 - T04 concluída: Sanity Studio 6.16.0 configurado localmente com schemas em português para Concurso, Cargo e Material, referências fortes, validação de cargos do mesmo concurso e amostra pública restrita a PDF HTTPS. O schema não oferece campo para o PDF vendido.
 - Gate T04: `npm run verify:build` — Astro check em 9 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes existentes aprovados; 1 página estática gerada. O fluxo autenticado e a inspeção visual do Studio continuam reservados para T16, quando houver projeto/conta reais.
+- T05 concluída: schema de Oferta com modos individual/pacote e adaptador de validação de publicação; rascunho incompleto pode permanecer salvo, enquanto publicação valida campos públicos, preço, Hotmart, referências e compatibilidade com concurso/cargos.
+- Test-first T05: RED falhou pela ausência de `studio/validation/offer.ts`; GREEN passou com 5/5 testes de integração.
+- Gate T05: `npm run verify:build` — Astro check em 12 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes unitários e 5/5 de integração aprovados; 1 página estática gerada.

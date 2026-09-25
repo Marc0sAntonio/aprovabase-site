@@ -14,11 +14,12 @@
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
     "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "studio:dev": "sanity dev",
     "studio:build": "sanity build",
     "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build",
     "verify:quick": "npm run check && npm run test:unit",
-    "verify:full": "npm run verify:quick",
+    "verify:full": "npm run verify:quick && npm run test:integration",
     "verify:build": "npm run verify:full && npm run build"
   },
   "dependencies": {
