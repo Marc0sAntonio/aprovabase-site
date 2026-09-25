@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T07 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T08 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -155,7 +155,7 @@ T19 <- T18
 
 ### T08: Ler o catálogo publicado no build
 
-- Status: pendente.
+- Status: concluída — RED confirmou a ausência do carregador; GREEN e gate completo passaram com 5/5 cenários novos, 19/19 testes de integração totais e 12/12 unitários.
 - Entrega: Consultar Sanity no build, normalizar dados e validar antes de gerar páginas.
 - Onde: src/lib/catalog/load.ts e tests/integration/catalog-load.test.ts.
 - Depende de: T03.

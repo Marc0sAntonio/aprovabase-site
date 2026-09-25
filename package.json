@@ -23,6 +23,7 @@
     "verify:build": "npm run verify:full && npm run build"
   },
   "dependencies": {
+    "@sanity/client": "8.7.0",
     "astro": "7.3.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",

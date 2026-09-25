@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação e T07 implementou o ciclo de disponibilidade. T08–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade e T08 conectou a leitura publicada do catálogo. T09–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T08 conforme features/lancamento/tasks.md: ler e validar o catálogo publicado durante o build. Contas/dados reais são necessários para T16–T19, sem bloquear T08–T15.
+Executar T09 conforme features/lancamento/tasks.md: projetar o catálogo validado para as páginas públicas. Contas/dados reais são necessários para T16–T19, sem bloquear T09–T15.
 
 ## Execução
 
@@ -85,3 +85,6 @@ Executar T08 conforme features/lancamento/tasks.md: ler e validar o catálogo pu
 - T07 concluída: arquivamento altera somente a disponibilidade da oferta; republicação reutiliza a validação protegida; duplicação cria novo rascunho sem identidade, endereço ou metadados congelados. Ações de apagar/despublicar ofertas foram removidas do Studio.
 - Test-first T07: RED falhou pela ausência de `studio/actions/availability.ts`; GREEN passou com 4/4 cenários novos.
 - Gate T07: `npm run verify:full` — Astro check sem erros, avisos ou hints; 12/12 testes unitários e 14/14 de integração aprovados; formatação aprovada.
+- T08 concluída: cliente Sanity direto, sem CDN ou token, lê somente a perspectiva publicada no build; normaliza documentos e reaplica `validateCatalog`. Fixture exige injeção explícita, e falhas de rede, estrutura ou semântica interrompem o build sem catálogo vazio substituto.
+- Test-first T08: RED falhou pela ausência de `src/lib/catalog/load.ts`; GREEN passou com 5/5 cenários novos. O primeiro gate revelou apenas quatro erros de anotações TypeScript nos normalizadores/mocks, corrigidos sem mudar os cenários.
+- Gate T08: `npm run verify:build` — Astro check em 18 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes unitários e 19/19 de integração aprovados; 1 página estática gerada.
