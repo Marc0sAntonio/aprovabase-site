@@ -1,0 +1,93 @@
+---
+import type { ProjectedContest } from "../lib/catalog/project";
+
+interface Props {
+  contests: ProjectedContest[];
+}
+
+const { contests } = Astro.props;
+---
+
+{contests.length > 0 ? (
+  <ul class="contest-grid">
+    {contests.map(({ contest, roles, offers }) => (
+      <li class="contest-card card">
+        <div>
+          <p class="eyebrow">Concurso</p>
+          <h2>{contest.nome}</h2>
+          <p>
+            {offers.length}{" "}
+            {offers.length === 1 ? "oferta disponível" : "ofertas disponíveis"}
+          </p>
+        </div>
+        <p class="roles">
+          <strong>Cargos atendidos:</strong>{" "}
+          {roles.map(({ nome }) => nome).join(", ")}
+        </p>
+        <a class="button" href={`/concursos/${contest.slug}/`}>
+          Ver ofertas de {contest.nome}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <div class="empty-state card">
+    <p class="eyebrow">Catálogo</p>
+    <h2>Nenhum concurso disponível agora</h2>
+    <p>Novos materiais aparecerão aqui quando estiverem prontos para compra.</p>
+    <a class="button" href="/">
+      Voltar ao início
+    </a>
+  </div>
+)}
+
+<style>
+  .contest-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contest-card {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .contest-card h2,
+  .empty-state h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  .contest-card p {
+    margin-bottom: 0;
+    color: var(--color-muted);
+  }
+
+  .contest-card .button {
+    justify-self: start;
+  }
+
+  .roles {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .empty-state {
+    max-width: 42rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .empty-state p:not(.eyebrow) {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .contest-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

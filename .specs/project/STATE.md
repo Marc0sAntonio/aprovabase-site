@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado e T11 concluiu a página inicial. T12–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado, T11 concluiu a página inicial e T12 publicou a listagem de concursos. T13–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T12 conforme features/lancamento/tasks.md: criar a listagem de concursos disponíveis. Contas/dados reais são necessários para T16–T19, sem bloquear T12–T15.
+Executar T13 conforme features/lancamento/tasks.md: criar a página do concurso e a seleção de cargo. Contas/dados reais são necessários para T16–T19, sem bloquear T13–T15.
 
 ## Execução
 
@@ -96,3 +96,6 @@ Executar T12 conforme features/lancamento/tasks.md: criar a listagem de concurso
 - T11 concluída: página inicial explica a marca, o fluxo concurso/cargo → amostra → Hotmart, o papel de pagamento/entrega e o prazo de atendimento, com CTA direto ao catálogo.
 - Test-first T11: o primeiro E2E aprovou responsividade/teclado e falhou no conteúdo ainda ausente; depois, 2/2 passaram. Um localizador textual ambíguo foi tornado exato sem reduzir cobertura. O servidor E2E externo que não encerrava no Windows foi substituído por servidor estático com teardown explícito.
 - Gate T11: `npm run verify:full` — Astro check em 25 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 2/2 E2E aprovados em Edge; build de 1 página estática concluído dentro do E2E.
+- T12 concluída: página de concursos lista apenas concursos com ofertas disponíveis, informa cargos e quantidade de ofertas e apresenta estado vazio útil. O catálogo de teste só é ativado pela flag explícita `PUBLIC_APROVABASE_CATALOG_FIXTURE=1`; sem ela, o build usa o Sanity e não recorre à fixture.
+- Test-first T12: RED teve 2/2 cenários falhando pelas rotas ausentes; GREEN passou com os dois cenários novos. A rota de estado vazio é gerada somente no build explícito de testes.
+- Gate T12: `npm run verify:full` — Astro check em 31 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 4/4 E2E aprovados em Edge; build de teste gerou 3 páginas estáticas.

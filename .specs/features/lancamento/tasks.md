@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T11 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T12 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -215,7 +215,7 @@ T19 <- T18
 
 ### T12: Criar a listagem de concursos
 
-- Status: pendente.
+- Status: concluída — RED confirmou as rotas ausentes; GREEN e gate completo passaram com 2/2 cenários novos e 4/4 E2E totais.
 - Entrega: Listar concursos que tenham ofertas disponíveis e permitir abrir suas páginas.
 - Onde: src/pages/concursos/index.astro e tests/e2e/contest-list.spec.ts.
 - Depende de: T09, T10.

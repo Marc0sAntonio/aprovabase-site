@@ -1,0 +1,47 @@
+---
+import ContestList from "../../components/ContestList.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import { loadCatalogForBuild } from "../../lib/catalog/build";
+import { projectCatalog } from "../../lib/catalog/project";
+
+const projection = projectCatalog(await loadCatalogForBuild());
+---
+
+<MainLayout
+  title="Concursos"
+  description="Consulte os concursos com materiais digitais disponíveis na AprovaBase."
+>
+  <div class="container catalog-page">
+    <header>
+      <p class="eyebrow">Catálogo</p>
+      <h1>Concursos disponíveis</h1>
+      <p>
+        Escolha um concurso para consultar os cargos atendidos, materiais
+        individuais e pacotes disponíveis.
+      </p>
+    </header>
+    <ContestList contests={projection.contests} />
+  </div>
+</MainLayout>
+
+<style>
+  .catalog-page {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  header {
+    max-width: 46rem;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+  }
+
+  header > p:last-child {
+    margin-bottom: 0;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+  }
+</style>

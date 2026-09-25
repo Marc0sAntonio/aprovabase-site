@@ -15,10 +15,11 @@
     "format:check": "prettier --check --cache .",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build:test && playwright test",
     "studio:dev": "sanity dev",
     "studio:build": "sanity build",
     "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:test": "cross-env ASTRO_TELEMETRY_DISABLED=1 PUBLIC_APROVABASE_CATALOG_FIXTURE=1 astro build",
     "verify:quick": "npm run check && npm run test:unit",
     "verify:full": "npm run verify:quick && npm run test:integration && npm run test:e2e",
     "verify:build": "npm run verify:full && npm run build"
