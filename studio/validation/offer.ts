@@ -176,7 +176,7 @@ const catalogQuery = `{
 
 export async function validateOfferForPublication(
   document: SanityOfferDocument,
-  context: ValidationContext,
+  context: Pick<ValidationContext, "getClient">,
 ): Promise<string[]> {
   const materialIds =
     document.tipo === "individual"

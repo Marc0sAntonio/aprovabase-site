@@ -114,6 +114,36 @@ export const offerType = defineType({
       ],
       hidden: ({ parent }) => parent?.tipo !== "pacote",
     }),
+    defineField({
+      name: "metadadosPublicacao",
+      title: "Metadados da publicação",
+      type: "object",
+      hidden: true,
+      readOnly: true,
+      fields: [
+        defineField({
+          name: "primeiraPublicacaoEm",
+          title: "Primeira publicação",
+          type: "datetime",
+        }),
+        defineField({
+          name: "slugInicial",
+          title: "Endereço inicial",
+          type: "string",
+        }),
+        defineField({
+          name: "materialIdInicial",
+          title: "Material inicial",
+          type: "string",
+        }),
+        defineField({
+          name: "materialIdsIniciais",
+          title: "Composição inicial",
+          type: "array",
+          of: [defineArrayMember({ type: "string" })],
+        }),
+      ],
+    }),
   ],
   validation: (Rule) =>
     Rule.custom(async (document, context) => {

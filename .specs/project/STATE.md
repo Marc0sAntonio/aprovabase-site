@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio e T05 adicionou ofertas individuais e pacotes. T06–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes e T06 protegeu a primeira publicação. T07–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T06 conforme features/lancamento/tasks.md: preservar composição e endereço na publicação. Contas/dados reais são necessários para T16–T19, sem bloquear T06–T15.
+Executar T07 conforme features/lancamento/tasks.md: implementar arquivamento, republicação e duplicação independente de ofertas. Contas/dados reais são necessários para T16–T19, sem bloquear T07–T15.
 
 ## Execução
 
@@ -79,3 +79,6 @@ Executar T06 conforme features/lancamento/tasks.md: preservar composição e end
 - T05 concluída: schema de Oferta com modos individual/pacote e adaptador de validação de publicação; rascunho incompleto pode permanecer salvo, enquanto publicação valida campos públicos, preço, Hotmart, referências e compatibilidade com concurso/cargos.
 - Test-first T05: RED falhou pela ausência de `studio/validation/offer.ts`; GREEN passou com 5/5 testes de integração.
 - Gate T05: `npm run verify:build` — Astro check em 12 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes unitários e 5/5 de integração aprovados; 1 página estática gerada.
+- T06 concluída: ação documental valida e publica em transação única; na primeira publicação grava timestamp, endereço e material/composição inicial. Republicações preservam esses metadados, aceitando alterações comerciais e recusando mudanças de endereço ou composição.
+- Test-first T06: RED falhou pela ausência de `studio/actions/publish.ts`; GREEN passou com 5/5 cenários novos. Falhas de validação e commit não anunciam conclusão.
+- Gate T06: `npm run verify:full` — Astro check em 14 arquivos com 0 erros, 0 avisos e 0 hints; 12/12 testes unitários e 10/10 de integração aprovados; formatação aprovada.

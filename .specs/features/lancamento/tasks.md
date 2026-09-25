@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T05 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T06 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -125,7 +125,7 @@ T19 <- T18
 
 ### T06: Implementar publicação com composição e endereço preservados
 
-- Status: pendente.
+- Status: concluída — RED confirmou a ausência da ação; GREEN e gate completo passaram com 5/5 cenários novos, 10/10 testes de integração totais e 12/12 unitários.
 - Entrega: Implementar ação de publicação que congele composição/endereço na primeira publicação e valide as posteriores.
 - Onde: studio/actions/publish.ts e tests/integration/studio-publish.test.ts.
 - Depende de: T05.
