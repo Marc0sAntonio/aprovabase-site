@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluída com base Astro/TypeScript, scripts de verificação, lockfile e repositório Git local. T02–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto e T02 definiu os modelos do catálogo. T03–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,10 +62,12 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T02 conforme features/lancamento/tasks.md: definir os modelos do catálogo. Declarar pressupostos, arquivos e critérios antes do código, verificar e registrar commit próprio. Contas/dados reais são necessários para T16–T19, sem bloquear T02–T15.
+Executar T03 conforme features/lancamento/tasks.md: validar integridade e compatibilidade do catálogo. Contas/dados reais são necessários para T16–T19, sem bloquear T03–T15.
 
 ## Execução
 
 - T01 concluída: Node 24/npm 11 existentes; Astro 7, TypeScript 6 compatível, Prettier e checker instalados com versões no lockfile. TypeScript 7 foi rejeitado pelo npm por incompatibilidade de peer dependency e não foi forçado.
 - Gate T01: `npm run verify:build` — Astro check em 3 arquivos com 0 erros, 0 avisos e 0 hints; formatação aprovada; 1 página estática gerada; 0 testes previstos nesta tarefa.
 - Telemetria Astro desativada de modo portátil nos comandos. Nenhuma medição do produto, Sanity ou hospedagem adicionada.
+- T02 concluída: modelos de Concurso, Cargo e Material separados da união discriminada de ofertas individual/pacote; disponibilidade publicada/arquivada e composição/endereço iniciais persistidos nos tipos, sem estado de rascunho no domínio publicado.
+- Gate T02: `npm run verify:build` — Astro check em 4 arquivos com 0 erros, 0 avisos e 0 hints; formatação aprovada; 1 página estática gerada; 0 testes antes/depois conforme planejado.

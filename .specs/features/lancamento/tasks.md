@@ -65,7 +65,7 @@ T19 <- T18
 
 ### T02: Definir os modelos do catálogo
 
-- Status: pendente.
+- Status: concluída — gate `npm run verify:build` passou com 0 erros/avisos; 0 testes automatizados previstos nesta tarefa; commit próprio incluído nesta entrega.
 - Entrega: Definir Concurso, Cargo, Material e Oferta com preços em centavos, referências e metadados de publicação.
 - Onde: shared/catalog/types.ts.
 - Depende de: T01.
