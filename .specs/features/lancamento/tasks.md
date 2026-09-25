@@ -50,7 +50,7 @@ T19 <- T18
 
 ### T01: Preparar o projeto e os comandos de verificação
 
-- Status: pendente.
+- Status: concluída — gate `npm run verify:build` passou com 0 erros/avisos; 0 testes automatizados previstos nesta fundação; commit próprio incluído nesta entrega.
 - Entrega: Criar a base Astro/TypeScript, scripts de verificação e Git local, sem provisionar serviços.
 - Onde: package.json, lockfile, astro.config.mjs, tsconfig.json, configs de verificação, .gitignore e .env.example.
 - Depende de: nenhuma.

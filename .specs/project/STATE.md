@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify consolidado; desenho sem medição aceito para avanço a Tasks pela instrução de continuar. Plano de 19 tarefas criado com critérios, dependências e cobertura dos 17 requisitos. Só documentação foi criada. Execute e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluída com base Astro/TypeScript, scripts de verificação, lockfile e repositório Git local. T02–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,4 +62,10 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Começar Execute por T01 conforme features/lancamento/tasks.md: preparar projeto e comandos de verificação. Declarar pressupostos, arquivos e critérios antes do código, verificar e registrar commits pequenos. Contas/dados reais são necessários para T16–T19, sem bloquear T01–T15. Esta entrega de Tasks não contém implementação.
+Executar T02 conforme features/lancamento/tasks.md: definir os modelos do catálogo. Declarar pressupostos, arquivos e critérios antes do código, verificar e registrar commit próprio. Contas/dados reais são necessários para T16–T19, sem bloquear T02–T15.
+
+## Execução
+
+- T01 concluída: Node 24/npm 11 existentes; Astro 7, TypeScript 6 compatível, Prettier e checker instalados com versões no lockfile. TypeScript 7 foi rejeitado pelo npm por incompatibilidade de peer dependency e não foi forçado.
+- Gate T01: `npm run verify:build` — Astro check em 3 arquivos com 0 erros, 0 avisos e 0 hints; formatação aprovada; 1 página estática gerada; 0 testes previstos nesta tarefa.
+- Telemetria Astro desativada de modo portátil nos comandos. Nenhuma medição do produto, Sanity ou hospedagem adicionada.
