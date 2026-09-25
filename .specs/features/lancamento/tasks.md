@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T10 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T11 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -200,7 +200,7 @@ T19 <- T18
 
 ### T11: Criar a página inicial
 
-- Status: pendente.
+- Status: concluída — RED confirmou a ausência da jornada de conteúdo; GREEN e gate completo passaram com 2/2 cenários E2E em Edge, além das suítes anteriores.
 - Entrega: Apresentar a marca, o papel do site/Hotmart e o acesso ao catálogo.
 - Onde: src/pages/index.astro e tests/e2e/home.spec.ts.
 - Depende de: T10.

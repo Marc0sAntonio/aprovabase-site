@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine e T10 criou o layout compartilhado. T11–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute iniciado: T01 concluiu a base do projeto, T02 definiu os modelos do catálogo, T03 implementou as regras de integridade, T04 configurou os cadastros-base do Studio, T05 adicionou ofertas individuais e pacotes, T06 protegeu a primeira publicação, T07 implementou o ciclo de disponibilidade, T08 conectou a leitura publicada do catálogo, T09 projetou os dados para a vitrine, T10 criou o layout compartilhado e T11 concluiu a página inicial. T12–T19 e PR não foram iniciados; nenhum serviço foi provisionado.
 
 ## Preferências e restrições
 
@@ -62,7 +62,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T11 conforme features/lancamento/tasks.md: criar a página inicial e verificar a jornada de entrada. Contas/dados reais são necessários para T16–T19, sem bloquear T11–T15.
+Executar T12 conforme features/lancamento/tasks.md: criar a listagem de concursos disponíveis. Contas/dados reais são necessários para T16–T19, sem bloquear T12–T15.
 
 ## Execução
 
@@ -93,3 +93,6 @@ Executar T11 conforme features/lancamento/tasks.md: criar a página inicial e ve
 - Gate T09: `npm run verify:quick` — Astro check em 20 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários aprovados; formatação aprovada.
 - T10 concluída: layout sem dependências visuais externas, marca tipográfica, navegação, rodapé, foco visível e CSS responsivo. O contato vem de `PUBLIC_CONTACT_EMAIL`; sem valor real, a interface informa que será configurado antes do lançamento, e `requireConfiguredContact` permite impedir publicação sem esse dado.
 - Gate T10: `npm run verify:build` — Astro check em 22 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários e 19/19 de integração aprovados; 1 página estática gerada. Inspeção visual completa acompanha as rotas T11–T15.
+- T11 concluída: página inicial explica a marca, o fluxo concurso/cargo → amostra → Hotmart, o papel de pagamento/entrega e o prazo de atendimento, com CTA direto ao catálogo.
+- Test-first T11: o primeiro E2E aprovou responsividade/teclado e falhou no conteúdo ainda ausente; depois, 2/2 passaram. Um localizador textual ambíguo foi tornado exato sem reduzir cobertura. O servidor E2E externo que não encerrava no Windows foi substituído por servidor estático com teardown explícito.
+- Gate T11: `npm run verify:full` — Astro check em 25 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 2/2 E2E aprovados em Edge; build de 1 página estática concluído dentro do E2E.
