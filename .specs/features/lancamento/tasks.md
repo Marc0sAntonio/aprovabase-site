@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T08 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T09 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -170,7 +170,7 @@ T19 <- T18
 
 ### T09: Projetar o catálogo para as páginas
 
-- Status: pendente.
+- Status: concluída — RED confirmou a ausência da projeção; GREEN e gate rápido passaram com 4/4 cenários novos e 16/16 testes unitários totais.
 - Entrega: Selecionar concursos/ofertas disponíveis e resolver materiais de pacotes independentemente da venda avulsa.
 - Onde: src/lib/catalog/project.ts e tests/unit/catalog-projection.test.ts.
 - Depende de: T08.
