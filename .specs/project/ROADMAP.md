@@ -14,9 +14,9 @@ Solução em features/lancamento/design.md: Astro estático, Pages Free e Sanity
 
 Plano formal em features/lancamento/tasks.md: 19 entregas coesas, cinco grupos e 17 requisitos mapeados. Estratégia de verificação em project/TESTING.md. Grafo/dependências e matriz de testes conferidos. Nenhuma tarefa executada.
 
-## 4. Execute e PR — futura implementação
+## 4. Execute e PR — em execução
 
-Começar listando os passos atômicos, implementar em commits pequenos e verificar cada passo. Preparar PR com problema, solução e evidências de teste; solicitar revisão automaticamente no fluxo disponível do repositório.
+T01–T16 concluídas em commits pequenos: aplicação estática, domínio do catálogo, Studio, rotas públicas e configuração Sanity real. O Studio hospedado está protegido por login e usa o dataset `production`. T17–T19 ainda cobrem hospedagem do site, primeira oferta real e revisão por pull request.
 
 ## Condição de lançamento
 

@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute local concluído em T01–T15: base, domínio, Studio, leitura/projeção, layout e todas as rotas públicas estão implementados. T16–T19 e PR dependem das contas, conteúdo e destinos reais; nenhum serviço foi provisionado.
+Specify, Design e Tasks consolidados. Execute concluído em T01–T16: base, domínio, Studio, leitura/projeção, layout, rotas públicas e o projeto Sanity real estão implementados. T17–T19 e PR dependem da hospedagem do site, conteúdo real e destino remoto.
 
 ## Preferências e restrições
 
@@ -17,6 +17,8 @@ Specify, Design e Tasks consolidados. Execute local concluído em T01–T15: bas
 ## Decisões
 
 - Site como vitrine; pagamento e acesso aos PDFs na Hotmart.
+- A página inicial destaca automaticamente até três concursos, mostrando os materiais e pacotes publicados com seus preços, e mantém acesso à listagem completa sem exigir curadoria adicional no Sanity.
+- O topo da página inicial mantém somente a mensagem principal e as ações; o texto introdutório e o bloco explicativo sobre a jornada foram removidos para reduzir conteúdo antes dos concursos.
 - Concursos com múltiplos cargos e ofertas. Cada oferta informa os cargos atendidos.
 - Materiais e pacotes vendidos separadamente por links próprios.
 - Pacote com composição explícita e sem inclusão automática de materiais futuros.
@@ -62,7 +64,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T16 conforme features/lancamento/tasks.md: configurar e validar o Studio em uma conta Sanity autorizada. Isso requer acesso autenticado e a decisão/criação do projeto real antes de T17–T19.
+Executar T17 conforme features/lancamento/tasks.md: configurar o repositório remoto, a publicação gratuita do site e a atualização pelo CMS, mantendo toda medição desativada.
 
 ## Execução
 
@@ -108,3 +110,6 @@ Executar T16 conforme features/lancamento/tasks.md: configurar e validar o Studi
 - T15 concluída: página 404 explica o endereço inexistente e retorna ao catálogo; o servidor estático de teste serve `404.html` com status 404. O E2E também confirma que oferta arquivada permanece 200.
 - Test-first T15: RED falhou porque o servidor só devolvia texto simples; GREEN passou com 1/1 cenário novo.
 - Gate T15: `npm run verify:full` — Astro check em 39 arquivos com 0 erros, 0 avisos e 0 hints; 16/16 testes unitários, 19/19 de integração e 14/14 E2E aprovados em Edge; build de teste gerou 9 páginas estáticas.
+- T16 concluída: organização e projeto AprovaBase criados no Sanity; projeto `ab8bltox`, dataset público `production` e Studio hospedado em `https://aprovabase-admin.sanity.studio`. A edição exige login. O teste Growth está a US$ 0 e o painel confirma rebaixamento automático ao Free; nenhuma assinatura paga foi criada. A telemetria do Sanity CLI foi desativada.
+- Validação real T16: um dataset público temporário isolou dados marcados como teste. Foram comprovados cadastro/publicação de concurso, cargo, material e pacote, upload e abertura da amostra PDF, edição de preço, bloqueio do endereço publicado, duplicação sem endereço, arquivamento e republicação. O dataset `production` permaneceu vazio.
+- Ajuste posterior da página inicial: ela passou a carregar o catálogo publicado e exibir até três cards de concursos disponíveis, reutilizando a apresentação da listagem completa. A fase Tasks foi dispensada porque a mudança teve três passos independentes e óbvios.

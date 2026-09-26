@@ -21,7 +21,7 @@ Produção dos materiais; campanhas; apuração da meta de compradores; pagament
 
 Como visitante, quero escolher concurso e cargo para encontrar materiais adequados.
 
-- CAT-01: QUANDO o visitante acessar o site, ENTÃO o site DEVERÁ apresentar a marca e permitir chegar à listagem de concursos com ofertas publicadas.
+- CAT-01: QUANDO o visitante acessar o site, ENTÃO o site DEVERÁ apresentar a marca, destacar até três concursos com suas ofertas publicadas e preços e permitir chegar à listagem completa.
 - CAT-02: QUANDO selecionar um concurso, ENTÃO o site DEVERÁ mostrar suas ofertas publicadas, com resumo e preço, e permitir selecionar cargo.
 - CAT-03: QUANDO selecionar um cargo, ENTÃO o site DEVERÁ mostrar apenas ofertas que atendam àquele cargo.
 

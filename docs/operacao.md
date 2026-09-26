@@ -1,0 +1,57 @@
+# Operação da AprovaBase
+
+## Acesso administrativo
+
+- Studio hospedado: https://aprovabase-admin.sanity.studio
+- Projeto Sanity: `ab8bltox`
+- Dataset do catálogo: `production`
+- A edição exige login em uma conta autorizada no projeto. O código não guarda senha, token ou outra credencial.
+- O projeto está em um teste gratuito do plano Growth a US$ 0 e o próprio painel informa rebaixamento automático para o plano Free ao fim do período. Não foi configurada assinatura paga.
+- A telemetria do Sanity CLI foi desativada para a conta usada na configuração.
+
+Para executar o Studio localmente, crie `.env` a partir de `.env.example`, preencha o projeto e o dataset acima e rode:
+
+```sh
+npm run studio:dev
+```
+
+O arquivo `.env` é ignorado pelo Git. Use `production` para a operação real.
+
+## Ordem de cadastro
+
+1. Cadastre o **Concurso** com nome e endereço.
+2. Cadastre cada **Cargo** e associe-o ao concurso correto.
+3. Cadastre o **Material**, incluindo descrição, lista do conteúdo, concurso, cargos atendidos e uma amostra pública em PDF.
+4. Cadastre a **Oferta** como material individual ou pacote. Informe título, endereço, resumo, descrição, preço em centavos, link da Hotmart, concurso e cargos.
+5. Em pacote, liste explicitamente os materiais incluídos e confira a ordem. Todos precisam atender a todos os cargos anunciados.
+6. Publique somente depois de configurar a venda correspondente na Hotmart e conferir preço, link e amostra.
+
+O PDF pago permanece na Hotmart. Envie ao Sanity somente a amostra que pode ser aberta publicamente.
+
+## Regras das ofertas
+
+- O preço usa centavos: `2990` representa R$ 29,90.
+- Ajustes de texto e preço podem ser publicados na oferta existente.
+- O endereço e o material ou a composição de uma oferta publicada ficam preservados. Para mudar a composição, use **Duplicar como nova oferta**, defina um novo endereço e publique a nova oferta.
+- **Arquivar oferta** remove a compra do catálogo no próximo build e preserva a página pública como indisponível.
+- **Republicar oferta** restaura a disponibilidade depois de revalidar os dados.
+- Arquivar uma oferta individual não remove o Material nem altera pacotes que o incluem.
+- Cadastro e atualização na Hotmart e no site são manuais e independentes.
+
+## Atualização do site
+
+O site é estático e lê somente documentos publicados durante o build. Alterações no Sanity não aparecem para visitantes até ocorrer uma nova publicação válida do site. A configuração desse deploy automático pertence à T17.
+
+## Evidência de validação da T16
+
+Em 26 de setembro de 2026, a conta autorizada validou em um dataset temporário separado:
+
+- login obrigatório e formulários de Concurso, Cargo, Material e Oferta;
+- upload e abertura pública de uma amostra PDF sintética, sem conteúdo pago ou dados pessoais;
+- publicação de pacote e alteração posterior de preço;
+- recusa da alteração do endereço depois da primeira publicação;
+- duplicação como novo rascunho sem endereço ou metadados congelados;
+- arquivamento e republicação da oferta;
+- build do Studio e hospedagem protegida no endereço administrativo acima.
+
+O dataset `production` permaneceu vazio durante essa validação. Os dados temporários deverão ser excluídos depois do teste, com autorização do responsável pela conta.

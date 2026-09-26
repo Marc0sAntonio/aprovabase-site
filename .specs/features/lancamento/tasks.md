@@ -2,7 +2,7 @@
 
 Design: design.md. Spec: spec.md. Estratégia: ../../project/TESTING.md.
 
-Status: em execução; T01–T15 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
+Status: em execução; T01–T16 concluídas. A instrução de continuar foi interpretada como avanço para Execute com o desenho sem medição. Preferências de testes/ferramentas foram perguntadas; os padrões abaixo são recomendados e podem ser ajustados durante a execução.
 
 ## Limites
 
@@ -201,7 +201,7 @@ T19 <- T18
 ### T11: Criar a página inicial
 
 - Status: concluída — RED confirmou a ausência da jornada de conteúdo; GREEN e gate completo passaram com 2/2 cenários E2E em Edge, além das suítes anteriores.
-- Entrega: Apresentar a marca, o papel do site/Hotmart e o acesso ao catálogo.
+- Entrega: Apresentar a marca, concursos em destaque e o acesso ao catálogo. A explicação sobre pagamento e acesso pela Hotmart fica nas páginas das ofertas.
 - Onde: src/pages/index.astro e tests/e2e/home.spec.ts.
 - Depende de: T10.
 - Reutiliza: modelos/regras/layout dos predecessores aplicáveis, sem importar código do outro projeto.
@@ -275,7 +275,7 @@ T19 <- T18
 
 ### T16: Configurar e validar o Studio na conta do usuário
 
-- Status: pendente.
+- Status: concluída — projeto `ab8bltox`, dataset público `production` e Studio protegido em `aprovabase-admin.sanity.studio`; fluxos reais de publicação, edição permitida, bloqueio de endereço, duplicação, arquivamento, republicação e amostra PDF foram comprovados em dataset temporário isolado. Plano a US$ 0 com rebaixamento automático ao Free confirmado; telemetria do CLI desativada. A remoção dos dados temporários permanece pendente de autorização.
 - Entrega: Configurar projeto Free e Studio hospedado, e demonstrar o fluxo autenticado com conta autorizada.
 - Onde: Projeto/Studio Sanity, variáveis locais e docs/operacao.md.
 - Depende de: T07.

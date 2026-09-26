@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("apresenta a marca, a jornada de compra e o acesso ao catálogo", async ({
+test("apresenta a marca, concursos em destaque e acesso ao catálogo", async ({
   page,
 }) => {
   await page.goto("/");
@@ -11,12 +11,28 @@ test("apresenta a marca, a jornada de compra e o acesso ao catálogo", async ({
       name: "Materiais claros para estudar com direção",
     }),
   ).toBeVisible();
-  await expect(page.getByText("pagamento e acesso pela Hotmart")).toBeVisible();
   await expect(
     page.getByText("Respondemos em até cinco dias úteis.", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Ver concursos disponíveis" }),
+  ).toHaveAttribute("href", "/concursos/");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Concursos em destaque" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Ver ofertas de Tribunal Regional" }),
+  ).toHaveAttribute("href", "/concursos/tribunal/");
+  await expect(
+    page.getByText("Direito Administrativo", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Pacote completo para Analista", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("R$ 29,90", { exact: true })).toBeVisible();
+  await expect(page.getByText("R$ 49,90", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Ver todos os concursos" }),
   ).toHaveAttribute("href", "/concursos/");
 });
 

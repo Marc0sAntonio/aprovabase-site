@@ -1,5 +1,11 @@
 ---
+import ContestList from "../components/ContestList.astro";
 import MainLayout from "../layouts/MainLayout.astro";
+import { loadCatalogForBuild } from "../lib/catalog/build";
+import { projectCatalog } from "../lib/catalog/project";
+
+const projection = projectCatalog(await loadCatalogForBuild());
+const featuredContests = projection.contests.slice(0, 3);
 ---
 
 <MainLayout>
@@ -8,10 +14,6 @@ import MainLayout from "../layouts/MainLayout.astro";
       <div class="hero__copy">
         <p class="eyebrow">Materiais digitais para concursos</p>
         <h1>Materiais claros para estudar com direção</h1>
-        <p class="hero__lead">
-          Encontre materiais em PDF organizados por concurso e cargo, confira
-          uma amostra gratuita e escolha a oferta adequada ao seu estudo.
-        </p>
         <div class="hero__actions">
           <a class="button" href="/concursos/">
             Ver concursos disponíveis
@@ -21,15 +23,25 @@ import MainLayout from "../layouts/MainLayout.astro";
           </a>
         </div>
       </div>
-      <aside class="hero__note card" aria-label="Informação sobre a compra">
-        <strong>Uma jornada simples</strong>
-        <p>
-          A AprovaBase apresenta os materiais e as amostras. O pagamento e
-          acesso pela Hotmart acontecem em ambiente próprio da plataforma.
-        </p>
-      </aside>
     </div>
   </section>
+
+  {featuredContests.length > 0 && (
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="container featured__content">
+        <header class="featured__header">
+          <div>
+            <p class="eyebrow">Comece por aqui</p>
+            <h2 id="featured-title">Concursos em destaque</h2>
+          </div>
+          <a class="text-link" href="/concursos/">
+            Ver todos os concursos
+          </a>
+        </header>
+        <ContestList contests={featuredContests} headingLevel="h3" />
+      </div>
+    </section>
+  )}
 
   <section class="steps" id="como-funciona" aria-labelledby="steps-title">
     <div class="container">
@@ -95,13 +107,6 @@ import MainLayout from "../layouts/MainLayout.astro";
     font-size: clamp(2.5rem, 8vw, 5.5rem);
   }
 
-  .hero__lead {
-    max-width: 42rem;
-    margin-bottom: 1.75rem;
-    color: var(--color-muted);
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-  }
-
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -114,20 +119,31 @@ import MainLayout from "../layouts/MainLayout.astro";
     font-weight: 750;
   }
 
-  .hero__note {
-    align-self: end;
-    border-top: 0.3rem solid var(--color-accent);
-    padding: 1.5rem;
+  .featured {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: var(--color-surface);
   }
 
-  .hero__note p {
-    margin: 0.5rem 0 0;
-    color: var(--color-muted);
+  .featured__content {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .featured__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .featured__header h2 {
+    margin-bottom: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
   }
 
   .steps {
     padding-block: clamp(3rem, 7vw, 6rem);
-    background: var(--color-surface);
   }
 
   .steps h2,
@@ -201,11 +217,6 @@ import MainLayout from "../layouts/MainLayout.astro";
   }
 
   @media (min-width: 48rem) {
-    .hero__content {
-      grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 0.75fr);
-      align-items: center;
-    }
-
     .steps__grid {
       grid-template-columns: repeat(3, 1fr);
     }
