@@ -42,6 +42,21 @@ O PDF pago permanece na Hotmart. Envie ao Sanity somente a amostra que pode ser 
 
 O site é estático e lê somente documentos publicados durante o build. Alterações no Sanity não aparecem para visitantes até ocorrer uma nova publicação válida do site. A configuração desse deploy automático pertence à T17.
 
+### Publicação pública
+
+- Site: https://aprovabase.pages.dev
+- Repositório privado: https://github.com/Marc0sAntonio/aprovabase-site
+- Hospedagem: Cloudflare Pages, projeto `aprovabase`, branch de produção `main`.
+- Build: `npm run build`; saída estática em `dist`.
+- Ambiente de build: `SANITY_STUDIO_PROJECT_ID=ab8bltox`, `SANITY_STUDIO_DATASET=production` e `NODE_VERSION=24.16.0`.
+- Cada envio para `main` inicia um novo build pelo vínculo com o GitHub.
+
+O Cloudflare possui um deploy hook chamado `sanity-production` para a branch `main`. A URL desse hook é uma credencial e não deve ser registrada no repositório, em documentação, mensagens ou capturas de tela.
+
+O Sanity possui o webhook `Cloudflare Pages — AprovaBase` no dataset `production`, com método POST, eventos Create/Update/Delete e filtro `_type in ["concurso", "cargo", "material", "oferta"]`. Drafts e versões ficam desativados, de modo que a edição de rascunhos não inicie builds. A primeira publicação real deverá comprovar a entrega do webhook e o novo build antes de considerar essa automação validada.
+
+Em 26 de setembro de 2026, o endereço público foi aberto com sucesso e não carregou scripts de analytics. O recurso não deve ser habilitado durante o lançamento.
+
 ## Evidência de validação da T16
 
 Em 26 de setembro de 2026, a conta autorizada validou em um dataset temporário separado:

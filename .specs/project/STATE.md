@@ -2,7 +2,7 @@
 
 ## Situação atual
 
-Specify, Design e Tasks consolidados. Execute concluído em T01–T16: base, domínio, Studio, leitura/projeção, layout, rotas públicas e o projeto Sanity real estão implementados. T17–T19 e PR dependem da hospedagem do site, conteúdo real e destino remoto.
+Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em validação: base, domínio, Studio, rotas públicas, GitHub, Cloudflare Pages e webhooks estão implementados. A automação do CMS será comprovada na primeira publicação real; T18–T19 cobrem conteúdo de lançamento e revisão.
 
 ## Preferências e restrições
 
@@ -64,7 +64,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 
 ## Próxima etapa
 
-Executar T17 conforme features/lancamento/tasks.md: configurar o repositório remoto, a publicação gratuita do site e a atualização pelo CMS, mantendo toda medição desativada.
+Concluir T17 ao publicar a primeira oferta real em T18: verificar a entrega do webhook, o build acionado pelo CMS e a preservação da versão pública diante de falha de build.
 
 ## Execução
 
@@ -113,3 +113,4 @@ Executar T17 conforme features/lancamento/tasks.md: configurar o repositório re
 - T16 concluída: organização e projeto AprovaBase criados no Sanity; projeto `ab8bltox`, dataset público `production` e Studio hospedado em `https://aprovabase-admin.sanity.studio`. A edição exige login. O teste Growth está a US$ 0 e o painel confirma rebaixamento automático ao Free; nenhuma assinatura paga foi criada. A telemetria do Sanity CLI foi desativada.
 - Validação real T16: um dataset público temporário isolou dados marcados como teste. Foram comprovados cadastro/publicação de concurso, cargo, material e pacote, upload e abertura da amostra PDF, edição de preço, bloqueio do endereço publicado, duplicação sem endereço, arquivamento e republicação. O dataset `production` permaneceu vazio.
 - Ajuste posterior da página inicial: ela passou a carregar o catálogo publicado e exibir até três cards de concursos disponíveis, reutilizando a apresentação da listagem completa. A fase Tasks foi dispensada porque a mudança teve três passos independentes e óbvios.
+- T17 em validação: repositório privado `Marc0sAntonio/aprovabase-site` conectado ao Cloudflare Pages; site publicado em `https://aprovabase.pages.dev` a partir da branch `main`; build Astro estático usa o dataset `production`. Deploy hook do Cloudflare e webhook filtrado do Sanity foram configurados com drafts/versões desativados. A página pública foi aberta e não carregou scripts de analytics. A primeira publicação real ainda precisa comprovar o disparo CMS → build.

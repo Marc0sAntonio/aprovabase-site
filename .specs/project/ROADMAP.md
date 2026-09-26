@@ -16,7 +16,7 @@ Plano formal em features/lancamento/tasks.md: 19 entregas coesas, cinco grupos e
 
 ## 4. Execute e PR — em execução
 
-T01–T16 concluídas em commits pequenos: aplicação estática, domínio do catálogo, Studio, rotas públicas e configuração Sanity real. O Studio hospedado está protegido por login e usa o dataset `production`. T17–T19 ainda cobrem hospedagem do site, primeira oferta real e revisão por pull request.
+T01–T16 concluídas em commits pequenos: aplicação estática, domínio do catálogo, Studio, rotas públicas e configuração Sanity real. T17 está em validação, com GitHub, Cloudflare Pages, endereço público e webhooks configurados. T18–T19 ainda cobrem a primeira oferta real e a revisão por pull request.
 
 ## Condição de lançamento
 

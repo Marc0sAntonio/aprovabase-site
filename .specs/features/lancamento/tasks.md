@@ -290,7 +290,7 @@ T19 <- T18
 
 ### T17: Configurar publicação gratuita e atualização pelo CMS
 
-- Status: pendente.
+- Status: em validação — repositório privado e Pages conectados; primeiro build publicado em `https://aprovabase.pages.dev`; variáveis do Sanity configuradas; ausência de scripts de analytics confirmada; deploy hook e webhook Sanity configurados. Falta comprovar um build acionado por publicação real no CMS e a preservação do último site quando um build falha.
 - Entrega: Ligar Git/Pages e um webhook do catálogo publicado ao deploy hook protegido.
 - Onde: Repositório remoto, Cloudflare Pages, webhook Sanity e docs/operacao.md.
 - Depende de: T11, T13, T14, T15, T16.
