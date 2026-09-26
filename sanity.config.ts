@@ -4,13 +4,15 @@ import { structureTool } from "sanity/structure";
 import { resolveOfferDocumentActions } from "./studio/actions/availability";
 import { schemaTypes } from "./studio/schema/base";
 
-const environment = (
-  globalThis as typeof globalThis & {
-    process?: { env?: Record<string, string | undefined> };
-  }
-).process?.env;
-const projectId = environment?.SANITY_STUDIO_PROJECT_ID;
-const dataset = environment?.SANITY_STUDIO_DATASET;
+declare const process: {
+  env: {
+    SANITY_STUDIO_PROJECT_ID?: string;
+    SANITY_STUDIO_DATASET?: string;
+  };
+};
+
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID;
+const dataset = process.env.SANITY_STUDIO_DATASET;
 
 if (!projectId || !dataset) {
   throw new Error(
