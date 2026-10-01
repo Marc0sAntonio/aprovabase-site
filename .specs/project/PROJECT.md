@@ -17,7 +17,7 @@ Site de uma marca de materiais digitais para concursos públicos, inicialmente e
 
 - Apresentação da marca, listagem de concursos, página de concurso com seleção de cargo e páginas próprias de ofertas.
 - Materiais individuais e pacotes, cada oferta com preço e link próprios na Hotmart.
-- Amostras em PDF acessíveis sem cadastro; pacotes reutilizam as amostras dos materiais incluídos.
+- Amostras opcionais em PDF acessíveis sem cadastro; pacotes reutilizam as amostras disponíveis dos materiais incluídos.
 - Administração de concursos, cargos, materiais, pacotes e amostras, aceita em ferramenta separada do site.
 - Rascunho, publicação e arquivamento das ofertas.
 - Atendimento por e-mail, com primeira resposta em até cinco dias úteis.

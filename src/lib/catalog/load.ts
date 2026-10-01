@@ -52,9 +52,11 @@ const publishedCatalogQuery = `{
     titulo,
     descricao,
     conteudoIncluido,
-    "amostraPublica": {
-      "nomeArquivo": amostraPublica.asset->originalFilename,
-      "url": amostraPublica.asset->url
+    defined(amostraPublica.asset) => {
+      "amostraPublica": {
+        "nomeArquivo": amostraPublica.asset->originalFilename,
+        "url": amostraPublica.asset->url
+      }
     },
     concurso,
     cargos
@@ -154,7 +156,10 @@ function normalizeRole(value: unknown, index: number): Cargo {
 function normalizeMaterial(value: unknown, index: number): Material {
   const path = `materiais[${index}]`;
   const document = record(value, path);
-  const sample = record(document.amostraPublica, `${path}.amostraPublica`);
+  const sample =
+    document.amostraPublica === undefined || document.amostraPublica === null
+      ? undefined
+      : record(document.amostraPublica, `${path}.amostraPublica`);
 
   return {
     id: string(document._id, `${path}._id`),
@@ -164,13 +169,17 @@ function normalizeMaterial(value: unknown, index: number): Material {
       document.conteudoIncluido,
       `${path}.conteudoIncluido`,
     ),
-    amostraPublica: {
-      nomeArquivo: string(
-        sample.nomeArquivo,
-        `${path}.amostraPublica.nomeArquivo`,
-      ),
-      url: string(sample.url, `${path}.amostraPublica.url`),
-    },
+    ...(sample
+      ? {
+          amostraPublica: {
+            nomeArquivo: string(
+              sample.nomeArquivo,
+              `${path}.amostraPublica.nomeArquivo`,
+            ),
+            url: string(sample.url, `${path}.amostraPublica.url`),
+          },
+        }
+      : {}),
     concursoId: reference(document.concurso, `${path}.concurso`),
     cargoIds: references(document.cargos, `${path}.cargos`),
   };

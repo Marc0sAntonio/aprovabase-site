@@ -21,7 +21,7 @@ export interface Material {
   titulo: string;
   descricao: string;
   conteudoIncluido: string[];
-  amostraPublica: AmostraPublica;
+  amostraPublica?: AmostraPublica;
   concursoId: string;
   cargoIds: string[];
 }

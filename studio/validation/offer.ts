@@ -165,9 +165,11 @@ const catalogQuery = `{
     titulo,
     descricao,
     conteudoIncluido,
-    "amostraPublica": {
-      "nomeArquivo": amostraPublica.asset->originalFilename,
-      "url": amostraPublica.asset->url
+    defined(amostraPublica.asset) => {
+      "amostraPublica": {
+        "nomeArquivo": amostraPublica.asset->originalFilename,
+        "url": amostraPublica.asset->url
+      }
     },
     "concursoId": concurso._ref,
     "cargoIds": cargos[]._ref

@@ -20,7 +20,7 @@ T01–T16 concluídas em commits pequenos: aplicação estática, domínio do ca
 
 ## Condição de lançamento
 
-Uma oferta pronta na Hotmart e publicada no site, com descrição, preço, amostra, link de compra e contato. Verificar navegação, amostra, encaminhamento à Hotmart, administração e publicação em celular, tablet e computador.
+Uma oferta pronta na Hotmart e publicada no site, com descrição, preço, link de compra e contato. A amostra é opcional; quando houver, verificar sua abertura. Verificar também navegação, encaminhamento à Hotmart, administração e publicação em celular, tablet e computador.
 
 ## Possibilidades posteriores, sem compromisso
 

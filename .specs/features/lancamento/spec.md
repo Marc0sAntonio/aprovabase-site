@@ -29,21 +29,21 @@ Verificação independente: cadastrar ofertas para cargos distintos e conferir a
 
 ## P1 — Avaliar e comprar
 
-Como visitante, quero entender o conteúdo, ver a amostra e acessar a compra.
+Como visitante, quero entender o conteúdo, consultar uma amostra quando disponível e acessar a compra.
 
-- OFE-01: QUANDO abrir uma oferta publicada, ENTÃO o site DEVERÁ apresentar sua página própria com título, concurso, descrição, conteúdo incluído, cargos atendidos, preço, amostra e link de compra correspondente.
-- OFE-02: QUANDO clicar em “Ver amostra em PDF”, ENTÃO o visitante DEVERÁ acessar a amostra sem cadastro, e-mail ou login.
-- OFE-03: QUANDO abrir um pacote, ENTÃO o site DEVERÁ mostrar a lista de materiais incluídos, suas descrições e amostras.
+- OFE-01: QUANDO abrir uma oferta publicada, ENTÃO o site DEVERÁ apresentar sua página própria com título, concurso, descrição, conteúdo incluído, cargos atendidos, preço, link de compra correspondente e amostra quando cadastrada.
+- OFE-02: QUANDO um material possuir amostra e o visitante clicar em “Ver amostra em PDF”, ENTÃO o visitante DEVERÁ acessá-la sem cadastro, e-mail ou login; quando não possuir, a página NÃO DEVERÁ exibir esse link.
+- OFE-03: QUANDO abrir um pacote, ENTÃO o site DEVERÁ mostrar a lista de materiais incluídos, suas descrições e as amostras disponíveis.
 - OFE-04: QUANDO clicar em comprar, ENTÃO o site DEVERÁ encaminhar ao link cadastrado da Hotmart, deixando claro onde ocorrem pagamento e acesso ao material.
 
-Verificação independente: publicar uma oferta de teste e verificar informações, acesso à amostra e encaminhamento ao link correto. A configuração real da entrega é responsabilidade do operador na Hotmart.
+Verificação independente: publicar ofertas de teste com e sem amostra e verificar informações, presença condicional do link de amostra e encaminhamento ao link correto. A configuração real da entrega é responsabilidade do operador na Hotmart.
 
 ## P1 — Administrar catálogo e pacotes
 
 Como responsável, quero cadastrar e manter as ofertas sem depender de mudanças no código.
 
 - ADM-01: QUANDO o responsável acessar a administração, ENTÃO a ferramenta DEVERÁ exigir acesso protegido e permitir gerenciar concursos, cargos, materiais, pacotes e amostras. Ferramenta separada é aceitável.
-- ADM-02: QUANDO cadastrar uma oferta, ENTÃO a administração DEVERÁ permitir informar título, concurso, cargos atendidos, descrição/conteúdo, preço, amostra ou associação a materiais e link de compra. Materiais e pacotes têm preço e link próprios.
+- ADM-02: QUANDO cadastrar uma oferta, ENTÃO a administração DEVERÁ permitir informar título, concurso, cargos atendidos, descrição/conteúdo, preço, associação a materiais e link de compra. A amostra do material é opcional; quando informada, deve ser um PDF público válido. Materiais e pacotes têm preço e link próprios.
 - ADM-03: QUANDO publicar uma oferta, ENTÃO os dados necessários à apresentação e compra DEVERÃO estar preenchidos. Rascunhos podem permanecer incompletos e não são públicos.
 - PAC-01: QUANDO associar um pacote a um cargo, ENTÃO todos os materiais incluídos DEVERÃO atender àquele cargo. Um pacote pode atender a vários cargos quando sua composição atender a todos.
 - PAC-02: QUANDO mudar a composição de um pacote já ofertado, ENTÃO o responsável DEVERÁ criar nova oferta. Texto e preço podem mudar na oferta existente; novos materiais não são incluídos automaticamente.
@@ -63,7 +63,7 @@ Verificação independente: arquivar a oferta de um material incluído em pacote
 ## P1 — Atendimento e apresentação
 
 - ATD-01: QUANDO visitar uma oferta ou o rodapé, ENTÃO o visitante DEVERÁ encontrar o e-mail da AprovaBase e a informação de primeira resposta em até cinco dias úteis.
-- VIS-01: QUANDO navegar em celular, tablet ou computador, ENTÃO o visitante DEVERÁ conseguir ler informações, selecionar cargo, acessar amostra e usar compra/contato sem conteúdo ou controles inacessíveis por problemas de layout. Seguir fundo claro, aparência sóbria, tipografia legível, paleta curta e cor de destaque.
+- VIS-01: QUANDO navegar em celular, tablet ou computador, ENTÃO o visitante DEVERÁ conseguir ler informações, selecionar cargo, acessar amostras disponíveis e usar compra/contato sem conteúdo ou controles inacessíveis por problemas de layout. Seguir fundo claro, aparência sóbria, tipografia legível, paleta curta e cor de destaque.
 
 Verificação independente: inspecionar a jornada em diferentes telas e o contato.
 
@@ -97,7 +97,7 @@ Todos os 17 requisitos identificados acima estão definidos em Specify e mapeado
 
 ## Critério de lançamento
 
-Pelo menos uma oferta real configurada na Hotmart e publicada no site com descrição, preço, amostra, link correto e e-mail real. Jornada pública e gestão administrativa verificadas, incluindo as regras de pacotes e disponibilidade, sem exigir múltiplos produtos reais para abrir vendas. Publicação em endereço gratuito, sem gasto inicial obrigatório.
+Pelo menos uma oferta real configurada na Hotmart e publicada no site com descrição, preço, link correto e e-mail real. Se houver amostra, ela deve abrir publicamente; sua ausência não bloqueia a publicação. Jornada pública e gestão administrativa verificadas, incluindo as regras de pacotes e disponibilidade, sem exigir múltiplos produtos reais para abrir vendas. Publicação em endereço gratuito, sem gasto inicial obrigatório.
 
 ## Pendências antes de implementação/publicação
 

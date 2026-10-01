@@ -193,6 +193,15 @@ describe("validateCatalog", () => {
     );
   });
 
+  it("aceita material sem amostra pública", () => {
+    const catalogo = catalogoValido();
+    const material = catalogo.materiais[0] as Omit<Material, "amostraPublica"> &
+      Partial<Pick<Material, "amostraPublica">>;
+    delete material.amostraPublica;
+
+    expect(validateCatalog(catalogo)).toEqual([]);
+  });
+
   it("recusa oferta incompleta na publicação", () => {
     const catalogo = catalogoValido();
     catalogo.ofertas[0].titulo = "";

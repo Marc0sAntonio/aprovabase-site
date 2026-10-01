@@ -2,4 +2,5 @@
 .specs/
 dist/
 node_modules/
+output/
 package-lock.json

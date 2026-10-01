@@ -170,40 +170,36 @@ const materialType = defineType({
       title: "Amostra pública em PDF",
       type: "file",
       description:
-        "Envie somente uma amostra pública. O PDF pago nunca deve ser armazenado neste cadastro.",
+        "Opcional. Envie somente uma amostra pública. O PDF pago nunca deve ser armazenado neste cadastro.",
       options: { accept: "application/pdf" },
       validation: (Rule) =>
-        Rule.required()
-          .assetRequired()
-          .custom(async (value, context) => {
-            const assetId = referenceId(
-              (value as SanityFile | undefined)?.asset,
-            );
+        Rule.custom(async (value, context) => {
+          const assetId = referenceId((value as SanityFile | undefined)?.asset);
 
-            if (!assetId) {
-              return true;
-            }
-
-            const client = context.getClient({ apiVersion: "2026-03-25" });
-            const asset = await client.fetch<PdfAsset | null>(
-              "*[_id == $assetId][0]{originalFilename, url, mimeType}",
-              { assetId },
-            );
-
-            if (
-              !asset?.originalFilename ||
-              !asset.url ||
-              asset.mimeType !== "application/pdf" ||
-              !isPublicPdfSample({
-                nomeArquivo: asset.originalFilename,
-                url: asset.url,
-              })
-            ) {
-              return "A amostra pública deve ser um arquivo PDF servido por HTTPS.";
-            }
-
+          if (!assetId) {
             return true;
-          }),
+          }
+
+          const client = context.getClient({ apiVersion: "2026-03-25" });
+          const asset = await client.fetch<PdfAsset | null>(
+            "*[_id == $assetId][0]{originalFilename, url, mimeType}",
+            { assetId },
+          );
+
+          if (
+            !asset?.originalFilename ||
+            !asset.url ||
+            asset.mimeType !== "application/pdf" ||
+            !isPublicPdfSample({
+              nomeArquivo: asset.originalFilename,
+              url: asset.url,
+            })
+          ) {
+            return "A amostra pública deve ser um arquivo PDF servido por HTTPS.";
+          }
+
+          return true;
+        }),
     }),
   ],
   preview: {

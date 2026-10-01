@@ -27,7 +27,7 @@ Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em v
 - Arquivamento remove a oferta do catálogo, preservando a página com aviso e sem compra.
 - Arquivar a venda individual não arquiva pacotes nem remove suas amostras ou descrições.
 - Cadastro manual nos dois sistemas; arquivar no site não encerra uma venda na Hotmart.
-- Amostras abertas, sem cadastro.
+- Amostras opcionais. Quando cadastradas, são PDFs públicos abertos sem cadastro; quando ausentes, o site omite o link correspondente.
 - Marca AprovaBase como apresentação pública.
 - E-mail de atendimento com primeira resposta em até cinco dias úteis.
 - Sem promessa de correções ou atualizações futuras como benefício da oferta. Tratamento de problemas nos materiais permanece pendente.
@@ -37,7 +37,7 @@ Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em v
 
 - Preferências de testes/ferramentas perguntadas antes das tarefas: recomendação de Vitest, Playwright, Git e documentação oficial, registrada em TESTING.md. Ajustar se o usuário informar outra preferência antes de Execute.
 - Confirmar na configuração futura as quotas reais das contas, disponibilidade de endereços e operação do webhook/build.
-- Disponibilizar a primeira oferta, amostras, preço, links e e-mail real de contato antes do lançamento.
+- Disponibilizar a primeira oferta, preço, links e e-mail real de contato antes do lançamento; incluir amostra somente se houver uma versão pública adequada.
 - Finalizar textos institucionais, paleta e tipografia.
 - Esclarecer tratamento de problemas com materiais vendidos e informações correspondentes de compra/atendimento antes de publicar textos que tratem disso.
 - Preparar repositório e fluxo de PR/revisão quando a implementação for iniciada.
@@ -57,6 +57,7 @@ Skill lida em D:/aprova_base/.agents/skills/tlc-spec-driven/SKILL.md e referênc
 - Vercel Hobby descartado por restrição oficial a uso não comercial.
 - Manter dependências/versões para verificação e lockfile durante Execute. Não presumir integrações prontas ou custos ilimitadamente gratuitos.
 - O escopo exige Tasks formal após revisão do Design: mais de três passos e dependências entre CMS, site, publicação e verificação.
+- A amostra do material deixou de ser condição de publicação por decisão do usuário. Se preenchida, continua restrita a PDF público HTTPS; o catálogo e as páginas aceitam sua ausência.
 
 ## Possibilidades futuras
 
@@ -114,3 +115,4 @@ Concluir T17 ao publicar a primeira oferta real em T18: verificar a entrega do w
 - Validação real T16: um dataset público temporário isolou dados marcados como teste. Foram comprovados cadastro/publicação de concurso, cargo, material e pacote, upload e abertura da amostra PDF, edição de preço, bloqueio do endereço publicado, duplicação sem endereço, arquivamento e republicação. O dataset `production` permaneceu vazio.
 - Ajuste posterior da página inicial: ela passou a carregar o catálogo publicado e exibir até três cards de concursos disponíveis, reutilizando a apresentação da listagem completa. A fase Tasks foi dispensada porque a mudança teve três passos independentes e óbvios.
 - T17 em validação: repositório privado `Marc0sAntonio/aprovabase-site` conectado ao Cloudflare Pages; site publicado em `https://aprovabase.pages.dev` a partir da branch `main`; build Astro estático usa o dataset `production`. Deploy hook do Cloudflare e webhook filtrado do Sanity foram configurados com drafts/versões desativados. A página pública foi aberta e não carregou scripts de analytics. A primeira publicação real ainda precisa comprovar o disparo CMS → build.
+- Ajuste posterior: a amostra do material passou a ser opcional no Studio, no catálogo e nas páginas públicas. Quando não há arquivo, a oferta continua publicável e não exibe link de amostra; quando há, permanecem as validações de PDF público HTTPS. Gate: 17 testes unitários, 20 de integração e 15 E2E aprovados; build do Studio e build de produção aprovados.

@@ -65,10 +65,6 @@ export const developmentCatalogFixture: Catalogo = {
       titulo: "Legislação Municipal",
       descricao: "Leis locais selecionadas para o edital.",
       conteudoIncluido: ["Legislação comentada"],
-      amostraPublica: {
-        nomeArquivo: "legislacao-municipal.pdf",
-        url: "https://cdn.sanity.io/files/aprovabase/test/legislacao-municipal.pdf",
-      },
       concursoId: "concurso-prefeitura",
       cargoIds: ["cargo-fiscal"],
     },

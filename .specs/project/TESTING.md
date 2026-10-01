@@ -54,7 +54,7 @@ Fixtures de teste conterão concursos/cargos distintos, material comum a cargos,
 
 Testar href/destino de compra sem concluir pedido, informar cartão ou acessar materiais pagos. O teste não deve depender de uptime ou layout do checkout da Hotmart.
 
-E-mail real, primeira oferta real, contas e amostras reais são pendências de lançamento; placeholders locais são identificados e não contam como critérios cumpridos.
+E-mail real, primeira oferta real e contas são pendências de lançamento; se a oferta tiver amostra, ela também precisa ser real. Placeholders locais são identificados e não contam como critérios cumpridos.
 
 ## Paralelismo
 

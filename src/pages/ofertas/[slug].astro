@@ -105,13 +105,15 @@ const price = new Intl.NumberFormat("pt-BR", {
                 <li>{content}</li>
               ))}
             </ul>
-            <a
-              href={material.amostraPublica.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ver amostra de {material.titulo} em PDF
-            </a>
+            {material.amostraPublica && (
+              <a
+                href={material.amostraPublica.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ver amostra de {material.titulo} em PDF
+              </a>
+            )}
           </article>
         ))}
       </div>

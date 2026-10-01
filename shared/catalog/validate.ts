@@ -104,7 +104,10 @@ export function validateCatalog(catalogo: Catalogo): string[] {
       ).map((error) => `${path}.${error}`),
     );
 
-    if (!isPublicPdfSample(material.amostraPublica)) {
+    if (
+      material.amostraPublica &&
+      !isPublicPdfSample(material.amostraPublica)
+    ) {
       errors.push(`${path}.amostraPublica: deve ser um PDF público por HTTPS`);
     }
   });

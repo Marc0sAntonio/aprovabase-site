@@ -21,12 +21,12 @@ O arquivo `.env` é ignorado pelo Git. Use `production` para a operação real.
 
 1. Cadastre o **Concurso** com nome e endereço.
 2. Cadastre cada **Cargo** e associe-o ao concurso correto.
-3. Cadastre o **Material**, incluindo descrição, lista do conteúdo, concurso, cargos atendidos e uma amostra pública em PDF.
+3. Cadastre o **Material**, incluindo descrição, lista do conteúdo, concurso e cargos atendidos. A amostra pública em PDF é opcional.
 4. Cadastre a **Oferta** como material individual ou pacote. Informe título, endereço, resumo, descrição, preço em centavos, link da Hotmart, concurso e cargos.
 5. Em pacote, liste explicitamente os materiais incluídos e confira a ordem. Todos precisam atender a todos os cargos anunciados.
-6. Publique somente depois de configurar a venda correspondente na Hotmart e conferir preço, link e amostra.
+6. Publique somente depois de configurar a venda correspondente na Hotmart e conferir preço e link. Se cadastrar uma amostra, confira também se ela abre publicamente.
 
-O PDF pago permanece na Hotmart. Envie ao Sanity somente a amostra que pode ser aberta publicamente.
+O PDF pago permanece na Hotmart. Se optar por uma amostra, envie ao Sanity somente o arquivo que pode ser aberto publicamente.
 
 ## Regras das ofertas
 

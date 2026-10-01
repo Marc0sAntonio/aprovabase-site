@@ -64,6 +64,17 @@ test("mantém a página arquivada sem botão de compra", async ({ page }) => {
   ).toHaveAttribute("href", "/concursos/tribunal/");
 });
 
+test("mostra material sem amostra sem criar um link vazio", async ({
+  page,
+}) => {
+  await page.goto("/ofertas/legislacao-municipal/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Legislação Municipal" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Ver amostra/ })).toHaveCount(0);
+});
+
 test("mantém leitura, amostras e atendimento nas larguras planejadas", async ({
   page,
 }) => {

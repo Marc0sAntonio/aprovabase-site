@@ -130,6 +130,27 @@ describe("loadPublishedCatalog", () => {
     ).resolves.toEqual(catalogoNormalizado());
   });
 
+  it("carrega material publicado sem amostra", async () => {
+    const response = respostaValida();
+    const material = response.materiais[0] as Omit<
+      (typeof response.materiais)[number],
+      "amostraPublica"
+    > &
+      Partial<Pick<(typeof response.materiais)[number], "amostraPublica">>;
+    delete material.amostraPublica;
+    const expected = catalogoNormalizado();
+    delete expected.materiais[0].amostraPublica;
+    const { factory } = factoryReturning(response);
+
+    await expect(
+      loadPublishedCatalog({
+        projectId: "projeto1",
+        dataset: "production",
+        clientFactory: factory,
+      }),
+    ).resolves.toEqual(expected);
+  });
+
   it("consulta apenas publicados sem CDN ou token de escrita", async () => {
     const { factory, fetch } = factoryReturning(respostaValida());
 

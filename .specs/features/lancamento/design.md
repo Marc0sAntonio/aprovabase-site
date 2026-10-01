@@ -42,10 +42,10 @@ Não habilitar planos pagos, add-ons, AI, serviços de e-mail, R2 ou outros prod
 ## Fluxos e responsabilidade
 
 1. O responsável prepara a venda, o preço e a entrega na Hotmart.
-2. No Studio autenticado, cadastra concurso, cargos, conteúdo do material, amostra e oferta individual ou pacote.
+2. No Studio autenticado, cadastra concurso, cargos, conteúdo do material, amostra opcional e oferta individual ou pacote.
 3. O Studio valida o cadastro; publicar disponibiliza a versão editorial e aciona um webhook, ignorando autosaves/drafts.
 4. Pages lê o catálogo publicado durante o build, verifica invariantes e gera páginas Astro. Não consultar o CMS em cada visita nem pelo navegador.
-5. A versão validada é publicada. O visitante encontra oferta, consulta amostra no CDN e segue o link da Hotmart.
+5. A versão validada é publicada. O visitante encontra a oferta, consulta a amostra no CDN quando houver e segue o link da Hotmart.
 6. Texto, preço ou disponibilidade são mantidos manualmente nos dois sistemas. O webhook atualiza o site a partir do CMS; não sincroniza com a Hotmart.
 
 A atualização pública ocorre após um build bem-sucedido, não no instante do clique em publicar/arquivar. Não prometer tempo fixo. Orientar o responsável a conferir o site após a atualização. Em uma retirada urgente de venda, agir também na Hotmart.
@@ -60,7 +60,7 @@ Separar conteúdo de material e oferta comercial é necessário para preservar u
 | --- | --- | --- |
 | Concurso | id, nome, slug | Cargos e materiais apontam para o concurso. |
 | Cargo | id, nome, identificador | Pertence a um concurso. |
-| Material | id, título, descrição, conteúdo incluído, arquivo PDF de amostra | Pertence a um concurso e atende uma lista de cargos. Não contém PDF vendido, preço ou disponibilidade de venda. |
+| Material | id, título, descrição, conteúdo incluído, arquivo PDF de amostra opcional | Pertence a um concurso e atende uma lista de cargos. Não contém PDF vendido, preço ou disponibilidade de venda. |
 | Oferta | id, tipo individual/pacote, título, slug, resumo, descrição, preço em centavos BRL, URL HTTPS Hotmart, estado comercial | Pertence a um concurso e informa cargos atendidos. Individual referencia um Material; pacote referencia uma lista ordenada de Materiais. |
 | Metadados da Oferta | primeira publicação, composição congelada, endereço inicial | Persistidos para proteger a composição e a estabilidade do link após publicação. Não são campos comerciais livremente editáveis. |
 
@@ -73,7 +73,7 @@ Usar referências fortes para concurso/cargo/material. Material não será apaga
 - Material e cargos associados precisam pertencer ao mesmo concurso.
 - Oferta individual anuncia apenas cargos atendidos pelo material.
 - Pacote tem pelo menos um material, sem duplicados e do mesmo concurso; todo cargo anunciado deve ser atendido por todos os materiais incluídos.
-- Preço é inteiro em centavos, positivo para as ofertas pagas; texto público usa formatação BRL. Links e arquivos devem estar completos na publicação, mas não no autosave de rascunho.
+- Preço é inteiro em centavos, positivo para as ofertas pagas; texto público usa formatação BRL. Links obrigatórios devem estar completos na publicação. A amostra pode faltar; quando preenchida, deve ser um PDF público HTTPS válido.
 - Ao publicar o pacote pela primeira vez, persistir sua composição inicial. Na republicação, comparar a lista com a composição persistida e recusar a mudança, oferecendo duplicar como nova oferta em rascunho. Texto, preço, link e disponibilidade continuam editáveis.
 - Congelar o endereço da oferta na primeira publicação; duplicar gera outro identificador/endereço. Não reutilizar endereço arquivado para outra oferta.
 - Alterar cargos de um material exige revalidar ofertas individuais e pacotes disponíveis que o referenciam. Mostrar as ofertas dependentes e bloquear a publicação de uma alteração incompatível até ajustar ou arquivar as ofertas envolvidas. Arquivamento permite retirar uma oferta incompatível de venda; republicar exige nova validação de compatibilidade.
@@ -91,7 +91,7 @@ Rascunho usa drafts nativos do Sanity: nunca publicar documento de negócio com 
 - Página de concurso: ofertas disponíveis do concurso, com seleção client-side de cargo e endereço compartilhável por query string.
 - Página própria: gerar para todas as ofertas publicadas, inclusive arquivadas.
 - Oferta arquivada: aviso, ausência de compra e link de volta às ofertas disponíveis; não apagar URL nem redirecionar silenciosamente.
-- Conteúdo de pacote: resolver os materiais por suas referências; jamais filtrar pelo estado de suas ofertas individuais. Amostras dos materiais incluídos continuam acessíveis.
+- Conteúdo de pacote: resolver os materiais por suas referências; jamais filtrar pelo estado de suas ofertas individuais. As amostras cadastradas dos materiais incluídos continuam acessíveis.
 - Drafts: excluir pelo perspective publicado, sem token de escrita. Consulta no build sem cache CDN para não depender de conteúdo editorial desatualizado.
 
 O dataset público conterá só informações que podem ser públicas: nomes, descrições, preços, links comerciais, amostras e metadados não secretos. Ofertas arquivadas ainda serão legíveis pela API, como já seriam pela página. Credenciais, URL secreta de deploy hook e PDFs pagos ficam fora do dataset.
@@ -103,7 +103,7 @@ O dataset público conterá só informações que podem ser públicas: nomes, de
 | / | Marca AprovaBase, explicação breve, acesso ao catálogo e orientações essenciais de compra/atendimento. |
 | /concursos/ | Concursos com ofertas disponíveis. |
 | /concursos/[slug]/ | Seleção de cargo, cards de materiais individuais e pacotes, resumo e preço. |
-| /ofertas/[slug]/ | Descrição, conteúdo/itens incluídos, cargos, preço, amostras e compra na Hotmart; variante de indisponibilidade. |
+| /ofertas/[slug]/ | Descrição, conteúdo/itens incluídos, cargos, preço, amostras disponíveis e compra na Hotmart; variante de indisponibilidade. |
 | 404 | Explicação e retorno ao catálogo. |
 
 Não criar página Sobre, blog, FAQ ou contato separados como requisito inicial. Informações institucionais e respostas essenciais podem ocupar blocos das páginas e rodapé.

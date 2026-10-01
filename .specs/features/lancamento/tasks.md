@@ -88,7 +88,7 @@ T19 <- T18
 - Requisitos: ADM-03, PAC-01, PAC-02.
 - Ferramentas: shell/arquivos/Git e /tlc-spec-driven; documentação oficial se APIs exigirem verificação. Fixtures locais e runner recomendado quando aplicável.
 - Tests: unit. Gate: quick — npm run verify:quick.
-- Concluída quando: Casos válidos passam; referência ausente, cargo/concurso incompatível, duplicidade, preço/link/amostra inválidos e mudança de composição/endereço congelados são recusados; arquivamento não altera pacotes; rascunhos incompletos podem ser salvos sem publicação.
+- Concluída quando: Casos válidos passam; referência ausente, cargo/concurso incompatível, duplicidade, preço/link inválidos, amostra preenchida inválida e mudança de composição/endereço congelados são recusados; material sem amostra é aceito; arquivamento não altera pacotes; rascunhos incompletos podem ser salvos sem publicação.
 - Casos previstos: 12 novos cenários, sem apagar/pular casos anteriores. Quantidade é planejamento, não resultado; registrar contagem real antes/depois no Execute.
 - Verificar: npm run verify:quick. Saída esperada: exit code 0 nas verificações locais e comportamento indicado comprovado; pendência externa não conta como sucesso.
 - Commit previsto: feat(catalog): validate offer eligibility and package integrity.
@@ -96,14 +96,14 @@ T19 <- T18
 ### T04: Configurar cadastros de concurso, cargo e material no Studio
 
 - Status: concluída — schemas e configuração local compilam; gate `npm run verify:build` passou com 0 erros/avisos e 12/12 testes existentes; inspeção autenticada do Studio permanece corretamente em T16.
-- Entrega: Configurar o Studio e os schemas relacionados de conteúdo, com campos em português e amostras PDF.
+- Entrega: Configurar o Studio e os schemas relacionados de conteúdo, com campos em português e amostras PDF opcionais.
 - Onde: sanity.config.ts, sanity.cli.ts e studio/schema/base.ts.
 - Depende de: T03.
 - Reutiliza: modelos/regras/layout dos predecessores aplicáveis, sem importar código do outro projeto.
 - Requisitos: ADM-01, ADM-02.
 - Ferramentas: shell/arquivos/Git e /tlc-spec-driven; documentação oficial se APIs exigirem verificação. Fixtures locais e runner recomendado quando aplicável.
 - Tests: none. Gate: build — npm run verify:build.
-- Concluída quando: Schemas compilam; referências fortes e relação com concurso/cargos estão definidas; material guarda apenas amostra, nunca PDF pago; validação reutiliza regras compartilhadas. Login real será comprovado em T16.
+- Concluída quando: Schemas compilam; referências fortes e relação com concurso/cargos estão definidas; material pode guardar somente amostra pública opcional, nunca PDF pago; validação reutiliza regras compartilhadas. Login real será comprovado em T16.
 - Casos previstos: 0 novos testes automatizados; a verificação indicada continua obrigatória. Quantidade é planejamento, não resultado; registrar contagem real antes/depois no Execute.
 - Verificar: npm run verify:build; inspecionar campos no Studio local quando o projeto Sanity estiver configurado. Saída esperada: exit code 0 nas verificações locais e comportamento indicado comprovado; pendência externa não conta como sucesso.
 - Commit previsto: feat(studio): define contest role and material forms.
@@ -246,14 +246,14 @@ T19 <- T18
 ### T14: Criar páginas próprias de oferta e indisponibilidade
 
 - Status: concluída — RED confirmou as páginas ausentes; GREEN e gate completo passaram com 5/5 cenários novos e 13/13 E2E totais.
-- Entrega: Renderizar oferta individual/pacote, amostras, contato e link Hotmart, incluindo variante arquivada.
+- Entrega: Renderizar oferta individual/pacote, amostras disponíveis, contato e link Hotmart, incluindo variante arquivada.
 - Onde: src/pages/ofertas/[slug].astro e tests/e2e/offer-details.spec.ts.
 - Depende de: T09, T10.
 - Reutiliza: modelos/regras/layout dos predecessores aplicáveis, sem importar código do outro projeto.
 - Requisitos: OFE-01, OFE-02, OFE-03, OFE-04, DISP-02, DISP-03, ATD-01, VIS-01.
 - Ferramentas: shell/arquivos/Git e /tlc-spec-driven; documentação oficial se APIs exigirem verificação. Fixtures locais e runner recomendado quando aplicável.
 - Tests: e2e. Gate: full — npm run verify:full.
-- Concluída quando: Conteúdo/cargos/preço corretos; PDF acessível sem cadastro; pacote lista itens e amostras mesmo com avulso arquivado; arquivada mantém URL/aviso sem compra; clique aponta ao destino exato sem fazer compra real; testes usam amostra PDF de fixture.
+- Concluída quando: Conteúdo/cargos/preço corretos; PDF cadastrado acessível sem cadastro; material sem amostra não exibe link vazio; pacote lista itens e amostras disponíveis mesmo com avulso arquivado; arquivada mantém URL/aviso sem compra; clique aponta ao destino exato sem fazer compra real; testes usam amostra PDF de fixture.
 - Casos previstos: 5 novos cenários, sem apagar/pular casos anteriores. Quantidade é planejamento, não resultado; registrar contagem real antes/depois no Execute.
 - Verificar: npm run verify:full; inspeção visual nas três larguras. Saída esperada: exit code 0 nas verificações locais e comportamento indicado comprovado; pendência externa não conta como sucesso.
 - Commit previsto: feat(offers): add material package and archived pages.
@@ -313,7 +313,7 @@ T19 <- T18
 - Requisitos: CAT-01, CAT-02, CAT-03, OFE-01, OFE-02, OFE-03, OFE-04, ATD-01, VIS-01.
 - Ferramentas: shell/arquivos/Git e /tlc-spec-driven; documentação oficial se APIs exigirem verificação. Usar conta autorizada e ferramentas específicas disponíveis para a configuração real; não contornar autenticação.
 - Tests: manual. Gate: build — npm run verify:build.
-- Concluída quando: Preço/composição/link correspondem à Hotmart; amostra real abre; e-mail real e prazo visíveis; site em três telas e teclado; entrega configurada pelo responsável na Hotmart. Não realizar compra real, produzir material ou inventar política/credenciais. Pendências de atendimento/conteúdo resolvidas para os textos publicados.
+- Concluída quando: Preço/composição/link correspondem à Hotmart; se houver amostra real, ela abre; e-mail real e prazo visíveis; site em três telas e teclado; entrega configurada pelo responsável na Hotmart. Não realizar compra real, produzir material ou inventar política/credenciais. Pendências de atendimento/conteúdo resolvidas para os textos publicados.
 - Casos previstos: 0 novos testes automatizados; a verificação indicada continua obrigatória. Quantidade é planejamento, não resultado; registrar contagem real antes/depois no Execute.
 - Verificar: npm run verify:build; conferência da oferta e do destino Hotmart pelo operador. Saída esperada: exit code 0 nas verificações locais e comportamento indicado comprovado; pendência externa não conta como sucesso.
 - Commit previsto: docs(launch): record first offer readiness.

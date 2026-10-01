@@ -12,7 +12,7 @@ Definir o site da AprovaBase e sua ligação por links com a Hotmart. Não produ
 
 - Intenção comercial inicial de validar pagamento com 10 compradores. O usuário dispensou aprofundar a contagem ou implementar sua apuração no site.
 - O site deve receber materiais de qualquer concurso atendido, sem ficar restrito a um único concurso/cargo.
-- Lançar com uma oferta pronta na Hotmart, descrição, preço, amostra, contato e funcionamento em diferentes telas.
+- Lançar com uma oferta pronta na Hotmart, descrição, preço, contato e funcionamento em diferentes telas; a amostra é opcional.
 - Sem data limite; lançar o mais rápido possível.
 - Sem gasto inicial com infraestrutura, inclusive sem domínio próprio.
 
@@ -20,9 +20,9 @@ Definir o site da AprovaBase e sua ligação por links com a Hotmart. Não produ
 
 - Concurso pode ter vários materiais, cargos e pacotes.
 - Visitante escolhe concurso, seleciona cargo e vê ofertas correspondentes.
-- Cada material ou pacote tem página própria, resumo, preço, descrição, conteúdo incluído, cargos atendidos, amostra e compra na Hotmart.
+- Cada material ou pacote tem página própria, resumo, preço, descrição, conteúdo incluído, cargos atendidos, compra na Hotmart e amostra quando disponível.
 - Materiais individuais e pacotes têm preços e links de compra próprios.
-- Amostras em PDF, sem cadastro, e-mail ou login. Pacotes mostram amostras dos materiais incluídos.
+- Amostras são opcionais. Quando cadastradas, são PDFs acessíveis sem cadastro, e-mail ou login; pacotes mostram as amostras disponíveis dos materiais incluídos.
 
 ### Pacotes e manutenção
 
