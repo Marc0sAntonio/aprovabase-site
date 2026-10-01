@@ -21,4 +21,7 @@ export default defineCliConfig({
     projectId,
     dataset,
   },
+  deployment: {
+    appId: "seeui1elyilf2bqkv244sgr2",
+  },
 });
