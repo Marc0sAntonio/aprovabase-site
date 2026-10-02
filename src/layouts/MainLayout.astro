@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config/site";
+import TikTokPixel from "../components/TikTokPixel.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -19,6 +20,7 @@ const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <title>{pageTitle}</title>
+    <TikTokPixel />
   </head>
   <body>
     <header class="site-header">

@@ -16,6 +16,8 @@ Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em v
 
 ## Decisões
 
+- Em 02/10/2026, o usuário autorizou o Pixel TikTok DAVQCJ3C77U5PB60JTJG para apoiar anúncios. Esta decisão amplia a exclusão original de rastreamento: código base compartilhado em todas as páginas, ativado somente no domínio de produção aprovabase.pages.dev, com uma chamada page por carregamento. Sem API de Eventos, identificação manual ou eventos de compra no site; compras dependem da integração Hotmart. Verificação com SDK interceptado para não contaminar métricas.
+
 - Correção autorizada em 02/10/2026: contato público marcos.agb.brito@gmail.com; nos pacotes, valor riscado significa soma dos avulsos, com legenda “Comprando separadamente”. Corrigir os cadastros Combo Teoria/Completo de individual para pacote, mantendo URLs, preços e conteúdo já anunciado. Migração excepcional dos metadados para reparar classificação, sem mudar a composição comercial; futuros pacotes continuam com composição congelada.
 
 - Preço anterior opcional, informado manualmente na oferta em centavos e maior que o atual. Exibir riscado em vermelho; preço atual em verde. Campo vazio omite o preço anterior. Ordenação continua baseada no preço atual. Aplicar em cards e página da oferta, sem alterar a Hotmart.
