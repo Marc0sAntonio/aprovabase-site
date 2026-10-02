@@ -96,6 +96,41 @@ test("registra início de checkout com a oferta antes de abrir a Hotmart", async
     ]);
 });
 
+test("registra a visualização da oferta com os dados comerciais", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const state = window as typeof window & {
+      trackedViews?: unknown[][];
+      ttq?: { track: (...args: unknown[]) => void };
+    };
+    state.trackedViews = [];
+    state.ttq = {
+      track: (...args) => state.trackedViews?.push(args),
+    };
+  });
+  await page.goto("/ofertas/direito-administrativo/");
+
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as typeof window & { trackedViews?: unknown[][] })
+            .trackedViews,
+      ),
+    )
+    .toContainEqual([
+      "ViewContent",
+      {
+        content_id: "oferta-direito",
+        content_name: "Direito Administrativo",
+        content_type: "product",
+        currency: "BRL",
+        value: 29.9,
+      },
+    ]);
+});
+
 test("lista materiais e amostras do pacote mesmo com venda avulsa arquivada", async ({
   page,
 }) => {

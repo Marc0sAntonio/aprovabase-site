@@ -42,7 +42,13 @@ const archived = offer.disponibilidade === "arquivada";
 ---
 
 <MainLayout title={offer.titulo} description={offer.resumo}>
-  <div class="container offer-page">
+  <div
+    class="container offer-page"
+    data-tiktok-offer
+    data-content-id={offer.id}
+    data-content-name={offer.titulo}
+    data-value={(offer.precoCentavos / 100).toFixed(2)}
+  >
     <a class="back-link" href={`/concursos/${contest.slug}/`}>
       ← Ofertas de {contest.nome}
     </a>
@@ -146,6 +152,19 @@ const archived = offer.disponibilidade === "arquivada";
 </MainLayout>
 
 <script>
+  const offer = document.querySelector<HTMLElement>("[data-tiktok-offer]");
+  const pixel = (window as Window & { ttq?: { track: Function } }).ttq;
+
+  if (offer && pixel) {
+    pixel.track("ViewContent", {
+      content_id: offer.dataset.contentId,
+      content_name: offer.dataset.contentName,
+      content_type: "product",
+      currency: "BRL",
+      value: Number(offer.dataset.value),
+    });
+  }
+
   document
     .querySelectorAll<HTMLAnchorElement>("[data-tiktok-checkout]")
     .forEach((link) => {
