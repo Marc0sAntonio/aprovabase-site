@@ -2,8 +2,9 @@
 interface Props {
   current: number;
   previous?: number;
+  packagePrice?: boolean;
 }
-const { current, previous } = Astro.props;
+const { current, previous, packagePrice = false } = Astro.props;
 const currency = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
@@ -12,12 +13,16 @@ const currency = new Intl.NumberFormat("pt-BR", {
 
 <span class="offer-price">
   {previous !== undefined && (
-    <s
-      class="previous"
-      aria-label={`Preço anterior: ${currency.format(previous / 100)}`}
-    >
-      {currency.format(previous / 100)}
-    </s>
+    <span class="previous">
+      {packagePrice && (
+        <span class="comparison-label">Comprando separadamente</span>
+      )}
+      <s
+        aria-label={`${packagePrice ? "Comprando separadamente" : "Preço anterior"}: ${currency.format(previous / 100)}`}
+      >
+        {currency.format(previous / 100)}
+      </s>
+    </span>
   )}
   <strong
     class="current"
@@ -38,6 +43,14 @@ const currency = new Intl.NumberFormat("pt-BR", {
     color: #b42318;
     font-size: 0.75em;
     font-weight: 600;
+  }
+  .comparison-label {
+    display: block;
+    max-width: 11em;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: #526078;
+    font-weight: 400;
   }
   .current {
     color: #16703a;

@@ -28,7 +28,9 @@ O arquivo `.env` é ignorado pelo Git. Use `production` para a operação real.
 
 O PDF pago permanece na Hotmart. Se optar por uma amostra, envie ao Sanity somente o arquivo que pode ser aberto publicamente.
 
-O campo **Preço anterior em centavos (opcional)** permite exibir um valor riscado em vermelho. Exemplo: preço atual `990` e anterior `1990` mostram R$ 9,90 e R$ 19,90. Use o preço anterior real, maior que o atual. Deixe vazio ou remova o valor e republique para mostrar somente o preço atual em verde. A ordem das ofertas usa o preço atual. O valor cobrado continua sendo configurado manualmente na Hotmart.
+O campo **Preço de comparação em centavos (opcional)** permite exibir um valor riscado em vermelho. Em ofertas individuais, use o preço anterior real. Em pacotes, use a soma dos materiais avulsos, apresentada como “Comprando separadamente”. O valor deve ser maior que o atual. Deixe vazio ou remova o valor e republique para mostrar somente o preço atual em verde. A ordem das ofertas usa o preço atual. O valor cobrado continua sendo configurado manualmente na Hotmart.
+
+Contato público: **marcos.agb.brito@gmail.com**, com primeira resposta em até cinco dias úteis. É o contato padrão do site; a variável `PUBLIC_CONTACT_EMAIL` permite substituí-lo.
 
 ## Regras das ofertas
 

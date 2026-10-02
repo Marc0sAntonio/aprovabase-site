@@ -25,6 +25,7 @@ const { offer } = item;
       <OfferPrice
         current={offer.precoCentavos}
         previous={offer.precoAnteriorCentavos}
+        packagePrice={offer.tipo === "pacote"}
       />
     </p>
     <a class="button" href={`/ofertas/${offer.slug}/`}>

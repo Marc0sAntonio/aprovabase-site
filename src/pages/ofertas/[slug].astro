@@ -75,6 +75,7 @@ const archived = offer.disponibilidade === "arquivada";
             <OfferPrice
               current={offer.precoCentavos}
               previous={offer.precoAnteriorCentavos}
+              packagePrice={offer.tipo === "pacote"}
             />
           </p>
           <a

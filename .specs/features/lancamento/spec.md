@@ -69,6 +69,8 @@ Verificação independente: inspecionar a jornada em diferentes telas e o contat
 
 ## Regras operacionais
 
+- Em pacotes, o valor de comparação riscado representa a soma dos preços avulsos e deve trazer a legenda “Comprando separadamente”; em ofertas individuais, representa o preço anterior. Ambos são opcionais. Contato público definido pelo responsável: marcos.agb.brito@gmail.com.
+
 - A oferta permite preço anterior opcional e manual em centavos. Se informado, deve ser inteiro maior que o preço atual e aparecer riscado em vermelho nos cards e detalhes; preço atual aparece em verde. Ausência ou remoção do campo exibe somente o preço atual. Ordenação continua usando o preço atual, sem sincronização com Hotmart.
 
 - Site e Hotmart são configurados e mantidos manualmente. Arquivar no site não encerra a venda na Hotmart; preço, composição, entrega e disponibilidade devem ser conferidos pelo responsável nos dois lugares.

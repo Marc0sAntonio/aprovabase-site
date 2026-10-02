@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "AprovaBase",
   description:
     "Materiais digitais organizados para ajudar candidatos a estudar para concursos públicos.",
-  contactEmail: configuredContactEmail || null,
+  contactEmail: configuredContactEmail || "marcos.agb.brito@gmail.com",
   responseTime: "Respondemos em até cinco dias úteis.",
 } as const;
 

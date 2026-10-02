@@ -16,6 +16,8 @@ Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em v
 
 ## Decisões
 
+- Correção autorizada em 02/10/2026: contato público marcos.agb.brito@gmail.com; nos pacotes, valor riscado significa soma dos avulsos, com legenda “Comprando separadamente”. Corrigir os cadastros Combo Teoria/Completo de individual para pacote, mantendo URLs, preços e conteúdo já anunciado. Migração excepcional dos metadados para reparar classificação, sem mudar a composição comercial; futuros pacotes continuam com composição congelada.
+
 - Preço anterior opcional, informado manualmente na oferta em centavos e maior que o atual. Exibir riscado em vermelho; preço atual em verde. Campo vazio omite o preço anterior. Ordenação continua baseada no preço atual. Aplicar em cards e página da oferta, sem alterar a Hotmart.
 
 - Site como vitrine; pagamento e acesso aos PDFs na Hotmart.
