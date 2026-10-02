@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
-import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import componentSource from "../../src/components/TikTokPixel.astro?raw";
 
-const source = readFileSync("src/components/TikTokPixel.astro", "utf8");
-const script = source.match(/<script is:inline>([\s\S]*?)<\/script>/)![1];
+const script = componentSource.match(
+  /<script is:inline>([\s\S]*?)<\/script>/,
+)![1];
 
 function execute(hostname: string) {
   const inserted: Array<Record<string, unknown>> = [];
@@ -19,7 +19,7 @@ function execute(hostname: string) {
       },
     ],
   };
-  runInNewContext(script, { window, document });
+  new Function("window", "document", script)(window, document);
   return { window, inserted };
 }
 

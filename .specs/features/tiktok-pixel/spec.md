@@ -8,12 +8,13 @@ Instalar o código base fornecido pelo usuário para medir visitas provenientes 
 
 - Pixel DAVQCJ3C77U5PB60JTJG no cabeçalho compartilhado de todas as páginas públicas.
 - Uma carga assíncrona do SDK e uma chamada page por carregamento no domínio aprovabase.pages.dev.
+- Evento padrão InitiateCheckout ao clicar em “Comprar pela Hotmart”, com identificador, nome e preço da oferta em BRL.
 - Nenhuma carga do SDK em localhost ou domínios de preview.
 - Preservar catálogo, checkout externo e navegação.
 
 ## Fora do escopo
 
-API de Eventos, painel de métricas, eventos de compra no site e configuração da conta Hotmart. O código base não comprova vendas.
+API de Eventos, painel de métricas, evento Purchase no site e configuração da conta Hotmart. O clique de checkout não comprova uma venda; a confirmação da compra deve vir da Hotmart.
 
 ## Execução
 
