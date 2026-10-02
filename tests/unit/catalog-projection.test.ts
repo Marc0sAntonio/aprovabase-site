@@ -150,4 +150,20 @@ describe("projectCatalog", () => {
     expect(selectContestOffers(projection, "tribunal", "tecnico")).toEqual([]);
     expect(selectContestOffers(projection, "prefeitura", "fiscal")).toEqual([]);
   });
+
+  it("ordena ofertas publicadas do maior para o menor preço", () => {
+    const catalog = catalogo();
+    catalog.ofertas[0].disponibilidade = "publicada";
+
+    const projection = projectCatalog(catalog);
+
+    expect(
+      projection.contests[0].offers.map(({ offer }) => offer.precoCentavos),
+    ).toEqual([4990, 2990]);
+    expect(
+      selectContestOffers(projection, "tribunal", "analista").map(
+        ({ offer }) => offer.precoCentavos,
+      ),
+    ).toEqual([4990, 2990]);
+  });
 });

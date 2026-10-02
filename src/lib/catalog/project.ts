@@ -41,6 +41,18 @@ function resolveOfferMaterials(
   });
 }
 
+function compareOffersByPrice(
+  left: ProjectedOffer,
+  right: ProjectedOffer,
+): number {
+  const priceDifference = right.offer.precoCentavos - left.offer.precoCentavos;
+
+  return (
+    priceDifference ||
+    left.offer.titulo.localeCompare(right.offer.titulo, "pt-BR")
+  );
+}
+
 export function projectCatalog(catalog: Catalogo): CatalogProjection {
   const materialsById = new Map(
     catalog.materiais.map((material) => [material.id, material]),
@@ -51,11 +63,13 @@ export function projectCatalog(catalog: Catalogo): CatalogProjection {
   }));
 
   const contests = catalog.concursos.flatMap((contest) => {
-    const offers = offerPages.filter(
-      ({ offer }) =>
-        offer.concursoId === contest.id &&
-        offer.disponibilidade === "publicada",
-    );
+    const offers = offerPages
+      .filter(
+        ({ offer }) =>
+          offer.concursoId === contest.id &&
+          offer.disponibilidade === "publicada",
+      )
+      .sort(compareOffersByPrice);
     if (offers.length === 0) return [];
 
     const offeredRoleIds = new Set(
