@@ -12,6 +12,10 @@ test("mostra as ofertas do concurso com resumo, preço e destino", async ({
   await expect(page.getByText("R$ 29,90")).toBeVisible();
   await expect(page.getByText("R$ 49,90")).toBeVisible();
   await expect(
+    page.getByText("Material individual", { exact: true }),
+  ).toHaveCount(0);
+  await expect(page.getByText("Pacote", { exact: true })).toBeVisible();
+  await expect(
     page.getByRole("link", { name: "Ver Direito Administrativo" }),
   ).toHaveAttribute("href", "/ofertas/direito-administrativo/");
 });

@@ -30,9 +30,9 @@ const currency = new Intl.NumberFormat("pt-BR", {
           {offers.map(({ offer }) => (
             <li>
               <div>
-                <span class="offer-preview__type">
-                  {offer.tipo === "pacote" ? "Pacote" : "Material"}
-                </span>
+                {offer.tipo === "pacote" && (
+                  <span class="offer-preview__type">Pacote</span>
+                )}
                 <a href={`/ofertas/${offer.slug}/`}>{offer.titulo}</a>
               </div>
               <strong>{currency.format(offer.precoCentavos / 100)}</strong>

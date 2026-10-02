@@ -31,6 +31,8 @@ test("apresenta a marca, concursos em destaque e acesso ao catálogo", async ({
   ).toBeVisible();
   await expect(page.getByText("R$ 29,90", { exact: true })).toBeVisible();
   await expect(page.getByText("R$ 49,90", { exact: true })).toBeVisible();
+  await expect(page.getByText("Material", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Pacote", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Ver todos os concursos" }),
   ).toHaveAttribute("href", "/concursos/");

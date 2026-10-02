@@ -18,6 +18,7 @@ Specify, Design e Tasks consolidados. Execute concluído em T01–T16 e T17 em v
 
 - Site como vitrine; pagamento e acesso aos PDFs na Hotmart.
 - A página inicial destaca automaticamente até três concursos, mostrando os materiais e pacotes publicados com seus preços, e mantém acesso à listagem completa sem exigir curadoria adicional no Sanity.
+- Cards omitem o rótulo redundante das ofertas individuais para reduzir sua altura; pacotes conservam o rótulo “Pacote” para indicar que reúnem vários materiais.
 - O topo da página inicial mantém somente a mensagem principal e as ações; o texto introdutório e o bloco explicativo sobre a jornada foram removidos para reduzir conteúdo antes dos concursos.
 - Concursos com múltiplos cargos e ofertas. Cada oferta informa os cargos atendidos.
 - Materiais e pacotes vendidos separadamente por links próprios.

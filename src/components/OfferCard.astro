@@ -19,9 +19,7 @@ const price = new Intl.NumberFormat("pt-BR", {
   data-role-ids={offer.cargoIds.join(",")}
 >
   <div>
-    <p class="offer-type">
-      {offer.tipo === "pacote" ? "Pacote" : "Material individual"}
-    </p>
+    {offer.tipo === "pacote" && <p class="offer-type">Pacote</p>}
     <h2>{offer.titulo}</h2>
     <p class="summary">{offer.resumo}</p>
   </div>
