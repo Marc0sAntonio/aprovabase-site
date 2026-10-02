@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 
 import type { Cargo, Concurso } from "../../../shared/catalog/types";
 import MainLayout from "../../layouts/MainLayout.astro";
+import OfferPrice from "../../components/OfferPrice.astro";
 import { siteConfig } from "../../config/site";
 import { loadCatalogForBuild } from "../../lib/catalog/build";
 import { projectCatalog, type ProjectedOffer } from "../../lib/catalog/project";
@@ -38,10 +39,6 @@ interface Props {
 const { item, contest, roles } = Astro.props;
 const { offer, materials } = item;
 const archived = offer.disponibilidade === "arquivada";
-const price = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-}).format(offer.precoCentavos / 100);
 ---
 
 <MainLayout title={offer.titulo} description={offer.resumo}>
@@ -74,7 +71,12 @@ const price = new Intl.NumberFormat("pt-BR", {
       ) : (
         <aside class="purchase-panel card">
           <p class="price-label">Preço</p>
-          <p class="price">{price}</p>
+          <p class="price">
+            <OfferPrice
+              current={offer.precoCentavos}
+              previous={offer.precoAnteriorCentavos}
+            />
+          </p>
           <a
             class="button"
             href={offer.urlHotmart}

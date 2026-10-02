@@ -1,5 +1,6 @@
 ---
 import type { ProjectedOffer } from "../lib/catalog/project";
+import OfferPrice from "./OfferPrice.astro";
 
 interface Props {
   item: ProjectedOffer;
@@ -7,10 +8,6 @@ interface Props {
 
 const { item } = Astro.props;
 const { offer } = item;
-const price = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-}).format(offer.precoCentavos / 100);
 ---
 
 <article
@@ -25,7 +22,10 @@ const price = new Intl.NumberFormat("pt-BR", {
   </div>
   <div class="offer-card__footer">
     <p class="price">
-      <span>A partir de</span> {price}
+      <OfferPrice
+        current={offer.precoCentavos}
+        previous={offer.precoAnteriorCentavos}
+      />
     </p>
     <a class="button" href={`/ofertas/${offer.slug}/`}>
       Ver {offer.titulo}
@@ -71,15 +71,6 @@ const price = new Intl.NumberFormat("pt-BR", {
     margin: 0;
     font-size: 1.4rem;
     font-weight: 800;
-  }
-
-  .price span {
-    display: block;
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .button {

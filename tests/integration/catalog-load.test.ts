@@ -118,6 +118,19 @@ function factoryReturning(response: unknown) {
 }
 
 describe("loadPublishedCatalog", () => {
+  it("preserva preço anterior preenchido e aceita campo vazio do Sanity", async () => {
+    for (const value of [4990, null]) {
+      const response = respostaValida();
+      Object.assign(response.ofertas[0], { precoAnteriorCentavos: value });
+      const { factory } = factoryReturning(response);
+      const catalog = await loadPublishedCatalog({
+        projectId: "projeto1",
+        dataset: "production",
+        clientFactory: factory,
+      });
+      expect(catalog.ofertas[0].precoAnteriorCentavos).toBe(value ?? undefined);
+    }
+  });
   it("normaliza documentos publicados para o catálogo compartilhado", async () => {
     const { factory } = factoryReturning(respostaValida());
 

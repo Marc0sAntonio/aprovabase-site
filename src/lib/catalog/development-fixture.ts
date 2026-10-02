@@ -97,6 +97,7 @@ export const developmentCatalogFixture: Catalogo = {
       resumo: "Direito Administrativo e Língua Portuguesa.",
       descricao: "Pacote de materiais para o cargo de Analista.",
       precoCentavos: 4990,
+      precoAnteriorCentavos: 7990,
       urlHotmart: "https://pay.hotmart.com/teste-pacote",
       disponibilidade: "publicada",
       concursoId: "concurso-tribunal",

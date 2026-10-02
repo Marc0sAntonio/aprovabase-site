@@ -107,6 +107,27 @@ function catalogoValido(): Catalogo {
 }
 
 describe("validateCatalog", () => {
+  it("aceita preço anterior opcional e recusa valores que não representam redução", () => {
+    const catalogo = catalogoValido();
+    const oferta = catalogo.ofertas[0];
+    expect(validateCatalog(catalogo)).toEqual([]);
+    Object.assign(oferta, {
+      precoAnteriorCentavos: oferta.precoCentavos + 1000,
+    });
+    expect(validateCatalog(catalogo)).toEqual([]);
+    for (const value of [
+      0,
+      -100,
+      4990.5,
+      oferta.precoCentavos,
+      oferta.precoCentavos - 1,
+    ]) {
+      Object.assign(oferta, { precoAnteriorCentavos: value });
+      expect(validateCatalog(catalogo)).toContain(
+        "ofertas[0].precoAnteriorCentavos: deve ser um inteiro maior que o preço atual",
+      );
+    }
+  });
   it("aceita um catálogo publicado válido", () => {
     expect(validateCatalog(catalogoValido())).toEqual([]);
   });

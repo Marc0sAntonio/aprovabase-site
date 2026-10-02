@@ -1,5 +1,6 @@
 ---
 import type { ProjectedContest } from "../lib/catalog/project";
+import OfferPrice from "./OfferPrice.astro";
 
 interface Props {
   contests: ProjectedContest[];
@@ -8,10 +9,6 @@ interface Props {
 
 const { contests, headingLevel = "h2" } = Astro.props;
 const Heading = headingLevel;
-const currency = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-});
 ---
 
 {contests.length > 0 ? (
@@ -35,7 +32,12 @@ const currency = new Intl.NumberFormat("pt-BR", {
                 )}
                 <a href={`/ofertas/${offer.slug}/`}>{offer.titulo}</a>
               </div>
-              <strong>{currency.format(offer.precoCentavos / 100)}</strong>
+              <span class="preview-price">
+                <OfferPrice
+                  current={offer.precoCentavos}
+                  previous={offer.precoAnteriorCentavos}
+                />
+              </span>
             </li>
           ))}
         </ul>
@@ -125,8 +127,10 @@ const currency = new Intl.NumberFormat("pt-BR", {
     font-weight: 750;
   }
 
-  .offer-preview strong {
-    flex: none;
+  .preview-price {
+    flex: 0 0 auto;
+    max-width: 50%;
+    text-align: right;
     font-size: 1.05rem;
   }
 

@@ -62,6 +62,13 @@ export const offerType = defineType({
       type: "url",
     }),
     defineField({
+      name: "precoAnteriorCentavos",
+      title: "Preço anterior em centavos (opcional)",
+      type: "number",
+      description:
+        "Deixe vazio para exibir somente o preço atual. Exemplo: 1990 para R$ 19,90. Informe um preço anterior real, maior que o atual; ele aparecerá riscado em vermelho.",
+    }),
+    defineField({
       name: "disponibilidade",
       title: "Disponibilidade",
       type: "string",

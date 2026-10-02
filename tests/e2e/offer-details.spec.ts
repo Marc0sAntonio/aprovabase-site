@@ -1,5 +1,27 @@
 import { expect, test } from "@playwright/test";
 
+test("mostra preço anterior opcional nos cards e na oferta", async ({
+  page,
+}) => {
+  for (const route of [
+    "/",
+    "/concursos/",
+    "/concursos/tribunal/",
+    "/ofertas/pacote-completo-analista/",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("s")).toHaveText("R$ 79,90");
+    await expect(
+      page.getByLabel("Preço atual: R$ 49,90", { exact: true }),
+    ).toBeVisible();
+  }
+  await page.goto("/ofertas/direito-administrativo/");
+  await expect(page.locator("s")).toHaveCount(0);
+  await expect(
+    page.getByLabel("Preço atual: R$ 29,90", { exact: true }),
+  ).toBeVisible();
+});
+
 test("mostra conteúdo, cargos e preço da oferta individual", async ({
   page,
 }) => {

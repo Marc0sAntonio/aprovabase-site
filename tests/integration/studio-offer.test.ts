@@ -76,6 +76,16 @@ const catalogo: StudioCatalog = { concursos, cargos, materiais };
 
 const referencia = (_ref: string) => ({ _type: "reference" as const, _ref });
 
+it("valida preço anterior opcional ao publicar pelo Studio", () => {
+  const oferta = ofertaIndividual();
+  oferta.precoAnteriorCentavos = 4990;
+  expect(validateStudioOffer(oferta, catalogo, "publish")).toEqual([]);
+  oferta.precoAnteriorCentavos = oferta.precoCentavos;
+  expect(validateStudioOffer(oferta, catalogo, "publish")).toContain(
+    "ofertas[0].precoAnteriorCentavos: deve ser um inteiro maior que o preço atual",
+  );
+});
+
 function ofertaIndividual(): SanityOfferDocument {
   return {
     _type: "oferta",

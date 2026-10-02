@@ -1,0 +1,46 @@
+---
+interface Props {
+  current: number;
+  previous?: number;
+}
+const { current, previous } = Astro.props;
+const currency = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+---
+
+<span class="offer-price">
+  {previous !== undefined && (
+    <s
+      class="previous"
+      aria-label={`Preço anterior: ${currency.format(previous / 100)}`}
+    >
+      {currency.format(previous / 100)}
+    </s>
+  )}
+  <strong
+    class="current"
+    aria-label={`Preço atual: ${currency.format(current / 100)}`}
+  >
+    {currency.format(current / 100)}
+  </strong>
+</span>
+
+<style>
+  .offer-price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em 0.5em;
+  }
+  .previous {
+    color: #b42318;
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .current {
+    color: #16703a;
+    font-weight: 800;
+  }
+</style>

@@ -150,6 +150,16 @@ export function validateCatalog(catalogo: Catalogo): string[] {
       errors.push(`${path}.precoCentavos: deve ser um inteiro positivo`);
     }
 
+    if (
+      oferta.precoAnteriorCentavos !== undefined &&
+      (!Number.isInteger(oferta.precoAnteriorCentavos) ||
+        oferta.precoAnteriorCentavos <= oferta.precoCentavos)
+    ) {
+      errors.push(
+        `${path}.precoAnteriorCentavos: deve ser um inteiro maior que o preço atual`,
+      );
+    }
+
     if (oferta.urlHotmart && !isHotmartUrl(oferta.urlHotmart)) {
       errors.push(`${path}.urlHotmart: deve ser uma URL HTTPS da Hotmart`);
     }

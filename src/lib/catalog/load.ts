@@ -69,6 +69,7 @@ const publishedCatalogQuery = `{
     resumo,
     descricao,
     precoCentavos,
+    precoAnteriorCentavos,
     urlHotmart,
     disponibilidade,
     concurso,
@@ -210,6 +211,14 @@ function normalizeOffer(value: unknown, index: number): Oferta {
     resumo: string(document.resumo, `${path}.resumo`),
     descricao: string(document.descricao, `${path}.descricao`),
     precoCentavos: number(document.precoCentavos, `${path}.precoCentavos`),
+    ...(document.precoAnteriorCentavos == null
+      ? {}
+      : {
+          precoAnteriorCentavos: number(
+            document.precoAnteriorCentavos,
+            `${path}.precoAnteriorCentavos`,
+          ),
+        }),
     urlHotmart: string(document.urlHotmart, `${path}.urlHotmart`),
     disponibilidade: disponibilidadeNormalizada,
     concursoId: reference(document.concurso, `${path}.concurso`),

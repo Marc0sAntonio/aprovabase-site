@@ -28,6 +28,7 @@ export interface SanityOfferDocument {
   resumo?: string;
   descricao?: string;
   precoCentavos?: number;
+  precoAnteriorCentavos?: number;
   urlHotmart?: string;
   disponibilidade?: DisponibilidadeOferta;
   concurso?: SanityReference;
@@ -84,6 +85,7 @@ function toOffer(document: SanityOfferDocument): Oferta | undefined {
     resumo: document.resumo ?? "",
     descricao: document.descricao ?? "",
     precoCentavos: document.precoCentavos ?? 0,
+    precoAnteriorCentavos: document.precoAnteriorCentavos ?? undefined,
     urlHotmart: document.urlHotmart ?? "",
     disponibilidade: document.disponibilidade ?? ("publicada" as const),
     concursoId,

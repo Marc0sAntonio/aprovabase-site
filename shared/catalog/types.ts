@@ -35,6 +35,7 @@ interface OfertaBase {
   resumo: string;
   descricao: string;
   precoCentavos: number;
+  precoAnteriorCentavos?: number;
   urlHotmart: string;
   disponibilidade: DisponibilidadeOferta;
   concursoId: string;
