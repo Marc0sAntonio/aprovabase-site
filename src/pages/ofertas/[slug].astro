@@ -89,10 +89,6 @@ const archived = offer.disponibilidade === "arquivada";
             href={offer.urlHotmart}
             target="_blank"
             rel="noreferrer"
-            data-tiktok-checkout
-            data-content-id={offer.id}
-            data-content-name={offer.titulo}
-            data-value={(offer.precoCentavos / 100).toFixed(2)}
           >
             Comprar pela Hotmart
           </a>
@@ -164,24 +160,6 @@ const archived = offer.disponibilidade === "arquivada";
       value: Number(offer.dataset.value),
     });
   }
-
-  document
-    .querySelectorAll<HTMLAnchorElement>("[data-tiktok-checkout]")
-    .forEach((link) => {
-      link.addEventListener("click", () => {
-        const ttq = (window as Window & { ttq?: { track: Function } }).ttq;
-        if (!ttq) return;
-
-        ttq.track("InitiateCheckout", {
-          content_id: link.dataset.contentId,
-          content_name: link.dataset.contentName,
-          content_type: "product",
-          currency: "BRL",
-          quantity: 1,
-          value: Number(link.dataset.value),
-        });
-      });
-    });
 </script>
 
 <style>

@@ -55,7 +55,7 @@ test("expõe amostra sem cadastro e aponta a compra ao destino Hotmart", async (
   ).toHaveAttribute("href", "https://pay.hotmart.com/teste-direito");
 });
 
-test("registra início de checkout com a oferta antes de abrir a Hotmart", async ({
+test("abre a Hotmart sem duplicar o evento de início de checkout", async ({
   page,
 }) => {
   await page.goto("/ofertas/direito-administrativo/");
@@ -70,7 +70,7 @@ test("registra início de checkout com a oferta antes de abrir a Hotmart", async
       },
     };
     document
-      .querySelector("[data-tiktok-checkout]")
+      .querySelector('a[href="https://pay.hotmart.com/teste-direito"]')
       ?.addEventListener("click", (event) => event.preventDefault());
   });
 
@@ -83,17 +83,7 @@ test("registra início de checkout com a oferta antes de abrir a Hotmart", async
             .trackedCheckout,
       ),
     )
-    .toEqual([
-      "InitiateCheckout",
-      {
-        content_id: "oferta-direito",
-        content_name: "Direito Administrativo",
-        content_type: "product",
-        currency: "BRL",
-        quantity: 1,
-        value: 29.9,
-      },
-    ]);
+    .toBeUndefined();
 });
 
 test("registra a visualização da oferta com os dados comerciais", async ({
